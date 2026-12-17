@@ -53,6 +53,12 @@ export const hero = {
 export const home = {
   title: 'Tamghas, Gulmi',
   deva: 'तम्घास, गुल्मी',
+  photo: {
+    src: '/images/resunga.webp',
+    srcSet: '/images/resunga-720.webp 720w, /images/resunga.webp 1200w',
+    alt: 'The pagoda temple on Resunga hill, Gulmi, in thick fog, with strings of orange flags and tall palms around it.',
+    caption: 'Resunga, Gulmi · 2,347 m',
+  },
   facts: [
     { label: 'Tamghas', value: '1,547 m · home, the district headquarters' },
     { label: 'Resunga', value: '2,347 m · the hill above town, with Dhaulagiri on the horizon' },

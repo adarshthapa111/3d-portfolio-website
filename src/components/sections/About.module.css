@@ -16,29 +16,34 @@
 
 .art {
   position: relative;
-  aspect-ratio: 16 / 9;
-  /* Clear Gulmi morning. */
-  background: linear-gradient(180deg, #9fc3e4 0%, #cfe0ee 55%, #f6e6d2 100%);
+  margin: 0;
+  aspect-ratio: 1;
+  background: #dfe2e4; /* the fog, while the photo loads */
 }
 
-.range {
-  position: absolute;
-  inset: auto 0 -1px;
+.art img {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
-.flags {
+.caption {
   position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  width: 70%;
-  color: rgb(23 32 58 / 0.35);
+  bottom: 14px;
+  left: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(253 251 246 / 0.88);
+  box-shadow: 0 6px 18px -8px rgb(23 32 58 / 0.4);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
 }
 
 .homeBody {
-  padding: 6px clamp(20px, 3vw, 30px) clamp(22px, 3vw, 30px);
+  padding: clamp(18px, 2.4vw, 24px) clamp(20px, 3vw, 30px) clamp(22px, 3vw, 30px);
 }
 
 .homeLabel {

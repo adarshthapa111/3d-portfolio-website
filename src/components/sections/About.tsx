@@ -1,19 +1,9 @@
 import { about, home } from '../../data/profile'
 import { Icon } from '../ui/Icon'
-import { MountainRange, type RidgeLayer } from '../ui/MountainRange'
-import { PrayerFlags } from '../ui/PrayerFlags'
 import { Reveal } from '../ui/Reveal'
 import { Section } from '../ui/Section'
 import { StatGrid } from '../ui/Stat'
 import s from './About.module.css'
-
-/** A postcard from home: green Gulmi hills by day, the snow range behind them. */
-const GULMI: RidgeLayer[] = [
-  { seed: 3, base: 92, amplitude: 52, color: '#a9b6cc', snow: '#fbfcff', snowDepth: 34, peaks: 4, roughness: 0.62 },
-  { seed: 14, base: 138, amplitude: 70, color: '#6f8f76', peaks: 1, roughness: 0.42, tilt: -0.3 },
-  { seed: 9, base: 168, amplitude: 52, color: '#3f6450', peaks: 0, roughness: 0.4 },
-  { seed: 31, base: 196, amplitude: 22, color: 'var(--paper)', peaks: 0, roughness: 0.38 },
-]
 
 export function About() {
   return (
@@ -21,10 +11,20 @@ export function About() {
       <div className={s.grid}>
         <Reveal>
           <article className={s.home} aria-labelledby="home-title">
-            <div className={s.art}>
-              <PrayerFlags className={s.flags} count={9} from={6} to={30} sag={20} flagWidth={40} flagHeight={48} />
-              <MountainRange className={s.range} layers={GULMI} height={200} />
-            </div>
+            {/* A postcard from home: the temple on Resunga, the hill above Tamghas. */}
+            <figure className={s.art}>
+              <img
+                src={home.photo.src}
+                srcSet={home.photo.srcSet}
+                sizes="(max-width: 860px) 92vw, 520px"
+                alt={home.photo.alt}
+                width={1200}
+                height={1200}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className={s.caption}>{home.photo.caption}</figcaption>
+            </figure>
             <div className={s.homeBody}>
               <p className={s.homeLabel}>
                 <Icon name="pin" size={14} />
