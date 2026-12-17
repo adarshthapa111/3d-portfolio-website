@@ -1,0 +1,66 @@
+.flags {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: rgb(23 32 58 / 0.55);
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.flag {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: sway 3.8s ease-in-out infinite alternate;
+}
+
+.flags[data-paused] .flag {
+  animation-play-state: paused;
+}
+
+.flag > rect:first-child {
+  fill: var(--tone);
+}
+
+.blue {
+  --tone: var(--flag-blue);
+}
+.white {
+  --tone: var(--flag-white);
+}
+.red {
+  --tone: var(--flag-red);
+}
+.green {
+  --tone: var(--flag-green);
+}
+.yellow {
+  --tone: var(--flag-yellow);
+}
+
+.white > rect:first-child {
+  stroke: rgb(23 32 58 / 0.14);
+  stroke-width: 1;
+}
+
+.print {
+  fill: none;
+  stroke: rgb(0 0 0 / 0.2);
+  stroke-width: 1.4;
+}
+
+.ink {
+  fill: rgb(0 0 0 / 0.16);
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-4deg) skewX(-3deg);
+  }
+  to {
+    transform: rotate(4deg) skewX(3deg);
+  }
+}

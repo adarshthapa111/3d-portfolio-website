@@ -1,0 +1,149 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 7vw, 100px);
+  align-items: center;
+}
+
+/* A postcard from home. */
+.home {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 24px 50px -32px rgb(23 32 58 / 0.45);
+}
+
+.art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  /* Clear Gulmi morning. */
+  background: linear-gradient(180deg, #9fc3e4 0%, #cfe0ee 55%, #f6e6d2 100%);
+}
+
+.range {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: 100%;
+}
+
+.flags {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 70%;
+  color: rgb(23 32 58 / 0.35);
+}
+
+.homeBody {
+  padding: 6px clamp(20px, 3vw, 30px) clamp(22px, 3vw, 30px);
+}
+
+.homeLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--crimson);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.homeTitle {
+  margin-top: 8px;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 600;
+}
+
+.homeDeva {
+  margin-top: 2px;
+  color: var(--ink-3);
+  font: 400 19px / 1.4 var(--font-deva);
+}
+
+.homeFacts {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.homeFacts div {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 12px;
+}
+
+.homeFacts dt {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.homeFacts dd {
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.text {
+  display: grid;
+  gap: 18px;
+  color: var(--ink-2);
+  font-size: 18px;
+}
+
+.first {
+  color: var(--ink);
+  font: 500 clamp(21px, 2.2vw, 25px) / 1.45 var(--font-display);
+  letter-spacing: -0.005em;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+  margin-top: 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--crimson);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.stats {
+  margin-top: clamp(56px, 8vw, 96px);
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 520px) {
+  .facts {
+    grid-template-columns: 1fr;
+  }
+}

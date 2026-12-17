@@ -1,0 +1,244 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(620px, min(100svh, 940px));
+  color: var(--ink);
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: calc(var(--nav-h) + clamp(20px, 4vh, 48px));
+  padding-bottom: clamp(24px, 4vh, 44px);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.kicker [lang='ne'] {
+  color: var(--crimson);
+  font-size: 17px;
+}
+
+.sep {
+  width: 18px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.deva {
+  color: var(--ink-3);
+  font: 400 clamp(18px, 1.8vw, 22px) / 1.3 var(--font-deva);
+}
+
+/* The name, set large, with the face sitting between the words. */
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.16em;
+  margin-top: clamp(18px, 3vh, 30px);
+  font-size: clamp(60px, 10vw, 142px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variation-settings: 'SOFT' 50, 'opsz' 144;
+}
+
+.name em {
+  color: var(--crimson);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* A round portrait, the height of the capitals, ringed in paper and gold. */
+.photo {
+  display: block;
+  flex: none;
+  width: 0.86em;
+  height: 0.86em;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--paper-2);
+  box-shadow:
+    0 0 0 4px var(--paper),
+    0 0 0 5.5px var(--gold),
+    0 18px 34px -16px rgb(23 32 58 / 0.55);
+  translate: 0 0.03em;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The photo's white backdrop takes on the paper's warmth. */
+  mix-blend-mode: multiply;
+}
+
+.below {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(28px, 6vw, 96px);
+  margin-top: clamp(26px, 4vh, 44px);
+  padding-top: clamp(22px, 3vh, 30px);
+  border-top: 1px solid var(--line-strong);
+}
+
+.intro {
+  max-width: 30em;
+  color: var(--ink-2);
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.intro strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.iconLink {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.iconLink:hover {
+  border-color: var(--ink);
+  background: var(--paper-2);
+}
+
+/* Now / Building / From: a short ledger. */
+.facts {
+  align-self: start;
+  display: grid;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts div:first-child {
+  padding-top: 2px;
+}
+
+.facts dt {
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.facts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--crimson);
+  text-decoration: none;
+}
+
+.facts a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.view {
+  height: clamp(170px, 17vw, 240px);
+  margin-top: 24px;
+}
+
+/* Load-in: a gentle rise. */
+.content > * {
+  animation: rise 0.9s var(--ease) both;
+}
+.content > :nth-child(2) {
+  animation-delay: 0.07s;
+}
+.content > :nth-child(3) {
+  animation-delay: 0.14s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (max-width: 860px) {
+  .below {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .name {
+    font-size: clamp(54px, 18vw, 80px);
+    row-gap: 6px;
+  }
+
+  .deva,
+  .sep {
+    display: none;
+  }
+
+  .kicker {
+    font-size: 14px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  .actions a:not(.iconLink) {
+    padding: 0 16px;
+  }
+
+  /* Leave room above the drawing for the peak labels. */
+  .view {
+    height: 160px;
+    margin-top: 72px;
+  }
+}

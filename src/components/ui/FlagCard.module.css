@@ -1,0 +1,123 @@
+.line {
+  --gap: clamp(18px, 2.4vw, 28px);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--min, 300px)), 1fr));
+  gap: calc(var(--gap) + 26px) var(--gap);
+  margin: 0;
+  padding: 26px 0 0;
+  list-style: none;
+}
+
+.hang {
+  position: relative;
+  display: flex;
+}
+
+/* This card's stretch of rope, reaching halfway into the gap on each side. */
+.hang::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: calc(var(--gap) / -2);
+  right: calc(var(--gap) / -2);
+  height: 2px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #8a6f4d 0 6px, #a68962 6px 9px);
+  opacity: 0.75;
+}
+
+/* Wooden peg holding the card to the rope. */
+.peg {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  z-index: 2;
+  width: 10px;
+  height: 22px;
+  margin-left: -5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #a07c4f, #c9a473 50%, #a07c4f);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.18);
+}
+
+.card {
+  --tone: var(--flag-blue);
+  --on-tone: var(--paper);
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 6px 6px var(--radius) var(--radius);
+  box-shadow: var(--shadow);
+  transform-origin: 50% -16px;
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+
+.hang:hover .card {
+  transform: rotate(-0.8deg) translateY(2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.hang:nth-child(even):hover .card {
+  transform: rotate(0.8deg) translateY(2px);
+}
+
+.blue {
+  --tone: var(--flag-blue);
+}
+.white {
+  --tone: var(--flag-white);
+  --on-tone: var(--ink);
+}
+.red {
+  --tone: var(--flag-red);
+}
+.green {
+  --tone: var(--flag-green);
+}
+.yellow {
+  --tone: var(--flag-yellow);
+  --on-tone: var(--ink);
+}
+
+/* Paper card with a band of colour at the top. */
+.strip {
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-top: 0;
+}
+
+.strip::before {
+  content: '';
+  display: block;
+  flex: none;
+  height: 10px;
+  background: var(--tone);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.08);
+}
+
+.strip.white::before {
+  box-shadow:
+    inset 0 -1px 0 rgb(23 32 58 / 0.14),
+    inset 0 1px 0 rgb(23 32 58 / 0.14);
+}
+
+/* The whole card is the flag. */
+.solid {
+  background: var(--tone);
+  color: var(--on-tone);
+}
+
+.solid.white {
+  border: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hang:hover .card,
+  .hang:nth-child(even):hover .card {
+    transform: none;
+  }
+}

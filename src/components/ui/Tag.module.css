@@ -1,0 +1,31 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 5px 18px 5px 11px;
+  font: 500 13px/1.3 var(--font-body);
+  letter-spacing: 0.01em;
+  /* Swallowtail pennant end. */
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%);
+  border-radius: 4px 0 0 4px;
+}
+
+.default {
+  background: var(--paper-3);
+  color: var(--ink-2);
+}
+
+/* Tints itself from the card's text colour, so it works on every flag. */
+.onTone {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+}
+
+.dark {
+  background: rgb(246 241 231 / 0.1);
+  color: rgb(246 241 231 / 0.85);
+}

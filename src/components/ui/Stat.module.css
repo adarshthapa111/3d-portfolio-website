@@ -1,0 +1,74 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  border-top: 1px solid var(--line-strong);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 18px 18px 4px 0;
+}
+
+.stat + .stat {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+
+.value {
+  font: 600 clamp(28px, 3.4vw, 40px) / 1 var(--font-display);
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.label {
+  color: var(--ink-3);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.night {
+  border-top-color: rgb(246 241 231 / 0.25);
+}
+
+.night .stat + .stat {
+  border-left-color: rgb(246 241 231 / 0.14);
+}
+
+.night .label {
+  color: rgb(246 241 231 / 0.65);
+}
+
+.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.two .stat:nth-child(odd) {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.two .stat:nth-child(n + 3) {
+  border-top: 1px solid var(--line);
+}
+
+.night.two .stat:nth-child(n + 3) {
+  border-top-color: rgb(246 241 231 / 0.14);
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}

@@ -1,0 +1,28 @@
+.mark {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+
+.mark > span {
+  width: 7px;
+  height: 9px;
+  border-radius: 1px;
+}
+
+.blue {
+  background: var(--flag-blue);
+}
+.white {
+  background: var(--flag-white);
+  box-shadow: inset 0 0 0 1px rgb(23 32 58 / 0.2);
+}
+.red {
+  background: var(--flag-red);
+}
+.green {
+  background: var(--flag-green);
+}
+.yellow {
+  background: var(--flag-yellow);
+}

@@ -1,0 +1,19 @@
+.reveal {
+  transition:
+    opacity 0.8s var(--ease) var(--delay, 0ms),
+    transform 0.8s var(--ease) var(--delay, 0ms);
+}
+
+/* Hidden until scrolled into view, but only once JavaScript is running (index.html adds
+   .js to <html>), so the prerendered page stays readable without it. */
+:global(.js) .reveal:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.js) .reveal:not([data-shown]) {
+    opacity: 1;
+    transform: none;
+  }
+}

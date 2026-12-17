@@ -1,10 +1,17 @@
-# Adarsh Thapa — Immersive 3D Portfolio
+# Adarsh Thapa — Portfolio (v2: "Tamghas to Kathmandu")
 
-A fully immersive 3D portfolio built from scratch with **Three.js + Vite + TypeScript**.
-The whole page is one 3D scene; scrolling flies the camera through four sections
-(Hero → About → Projects → Contact).
+A fast, hand-built portfolio in **React + TypeScript + Vite**. The page follows one journey,
+from home in Tamghas, Gulmi, through school and college to work in Kathmandu: every section
+is a stop, and a journey rail tracks where you are as you scroll.
 
-This project is a learning playground for 3D web development.
+The design is light and editorial, and draws on Nepal: an ink drawing of the view from home
+(Tamghas, Resunga and Dhaulagiri), lungta prayer flags in their five element colours,
+generated mandalas, a stupa for education, crossed khukuris and the double pennant for the
+work "campaigns", and Nepali words in Devanagari on every section.
+
+No WebGL, no 3D models: all the art is SVG and CSS, generated in code.
+
+> The first version (one Three.js scene) is kept on `main` and under the tag `v1-3d`.
 
 ## Requirements
 
@@ -18,68 +25,50 @@ npm run build     # type-check + production build into dist/
 npm run preview   # preview the production build locally
 ```
 
-## Debug mode
+## Editing the content
 
-Open `http://localhost:5173/#debug` to:
+Everything the site says lives in **`src/data/profile.ts`**: bio, work, education,
+projects, skills and contact. Edit that file, not the components.
 
-- get a **lil-gui** panel for tweaking lights live, and
-- switch to **free-look** (OrbitControls) so you can fly around and inspect the
-  scene instead of being driven by scroll.
+The journey's stops (section ids, nav labels, Nepali words, places) live in
+**`src/data/journey.ts`**. Section order in `App.tsx` must match the order there.
+
+CareerKyt's traffic figures (`careerkyt.traffic` in `profile.ts`) are a snapshot of the
+numbers CareerKyt publishes at careerkyt.com/advertise. Refresh them from that page when
+you update the site, and update `period` to match.
 
 ## How it's organised
 
-The architecture follows the well-known **Three.js Journey** class pattern: a single
-`Experience` singleton owns everything, and small modules each do one job.
-
 ```
-index.html              single <canvas> + the HTML overlay (text per section)
 src/
-  main.ts               entry — starts the Experience
-  style.css             fixed full-screen canvas + scrolling overlay panels
-  core/
-    Experience.ts       singleton that wires everything together
-    Sizes.ts            viewport size + 'resize' event (pixelRatio capped at 2)
-    Time.ts             the render loop + 'tick' event (delta / elapsed)
-    Camera.ts           PerspectiveCamera (+ OrbitControls in #debug)
-    Renderer.ts         WebGLRenderer setup (tone mapping, clear colour)
-  world/
-    config.ts           layout of the sections in 3D space — TWEAK THIS FIRST
-    World.ts            builds lights, starfield, and the four sections
-    Environment.ts      lighting + fog
-    Navigation.ts       maps scroll position → camera path
-    sections/
-      Section.ts        base class: positions a Group from config.ts
-      Hero.ts           tumbling icosahedron
-      About.ts          rotating torus knot
-      Projects.ts       3 clickable cards (raycasting) → open project links
-      Contact.ts        glowing sphere
-  utils/
-    EventEmitter.ts     tiny pub/sub used by Sizes + Time
-    Debug.ts            lil-gui, enabled by #debug
+  data/
+    profile.ts          all the content
+    journey.ts          the journey: one stop per section, with its Nepali word and place
+  styles/global.css     design tokens (colours, type, spacing) + base styles
+  lib/                  small helpers: seeded random, formatting, in-view hooks
+  components/
+    ui/                 reusable building blocks
+      Mandala           generated mandala (presets: lotus, sun, mark); can spin
+      MountainRange     layered, seeded Himalayan ridges with snow lines (or hand-placed summits)
+      Skyline           a ridge drawn as an ink line, with labelled points (the hero's view from home)
+      PrayerFlags       a string of lungta that sways in the wind
+      Khukuri           one khukuri, or two crossed
+      FlagCard/FlagLine cards that hang from a rope like prayer flags
+      Section           section wrapper + journey-marker heading + Devanagari watermark
+      BrowserFrame      a browser window around a screenshot
+      TrendChart        one series over time, with hover/keyboard readout and a table view
+      BarList           ranked horizontal bars
+      Tag, Button, Icon, StatGrid, Reveal, FlagMark, CopyButton, LocalTime, DevaText
+    layout/             Navbar (two floating cards), JourneyRail, Footer
+    sections/           Hero, About, Education, Experience, Projects (+ CareerKyt showcase),
+                        Skills, Contact
 ```
 
-## Where to start experimenting
-
-1. **`src/world/config.ts`** — move sections around, change spacing.
-2. **`src/world/sections/*.ts`** — swap geometries, colours, and materials.
-3. **`src/world/Environment.ts`** — play with light positions/intensities
-   (open `#debug` to drag the sliders).
-4. **`src/world/sections/Projects.ts`** — set the real URLs for each project.
-
-## Ideas for next steps
-
-- Replace primitives with real GLTF models (free models: poly.pizza, Sketchfab).
-- Add an HDR environment map (`RGBELoader`) for realistic reflections.
-- Custom GLSL shaders (particles, fresnel glow) via `vite-plugin-glsl`.
-- Post-processing bloom with `EffectComposer`.
+Every component reads colours from the tokens in `global.css`, so retheming happens there.
+Decorative animation (flags, mandalas) pauses while off screen and switches off entirely
+for people who ask their system for reduced motion.
 
 ## Deploy
 
-`npm run build` produces a static `dist/` folder. Drop it on **Vercel** or **Netlify**
-(both auto-detect Vite — no config needed).
-
-## Learning resources
-
-- [Three.js manual](https://threejs.org/manual/) — official fundamentals
-- [Three.js examples](https://threejs.org/examples/) — gallery to copy from
-- [Three.js Journey](https://threejs-journey.com/) — the course this architecture comes from
+`npm run build` produces a static `dist/` folder. Vercel auto-detects Vite, so no config is
+needed.

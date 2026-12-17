@@ -2,201 +2,123 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+    <!-- Lets styles tell "JavaScript is running" from "reading the prerendered page as-is". -->
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
     <!-- ============ SEO ============
-         NOTE: the URLs below assume the site lives at https://adarshthapa.com.np/
-         If you deploy somewhere else, update og:url, og:image, twitter:image,
-         the canonical link, and public/robots.txt + public/sitemap.xml. -->
-    <title>Adarsh Thapa — Frontend Developer | Immersive 3D Portfolio</title>
+         The URLs below assume the site lives at https://adarshthapa.com.np/
+         If it moves, update og:url, og:image, twitter:image, the canonical link,
+         the JSON-LD ids, and public/robots.txt + public/sitemap.xml. -->
+    <title>Adarsh Thapa — Full Stack Engineer in Kathmandu, Nepal</title>
     <meta
       name="description"
-      content="Adarsh Thapa is a Frontend Developer from Kathmandu, Nepal — a Herald College graduate on the road to full-stack. Scroll through an immersive 3D journey: from the solar system, down to Thapa Colony, and into his home built with Three.js."
+      content="Adarsh Thapa, full stack engineer in Kathmandu, Nepal: TypeScript integrations and APIs at Breadcrumb Technologies, and founder of CareerKyt."
     />
     <meta name="author" content="Adarsh Thapa" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="google-site-verification" content="NT7vA65H_D6fu2PM01N0kAsxHT26fAd3NOKQcxqh89Q" />
-    <meta name="theme-color" content="#040409" />
+    <meta name="theme-color" content="#f6f1e7" />
     <link rel="canonical" href="https://adarshthapa.com.np/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Open Graph (link previews on Facebook, LinkedIn, WhatsApp, Discord…) -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Adarsh Thapa — 3D Portfolio" />
-    <meta property="og:title" content="Adarsh Thapa — Frontend Developer | Immersive 3D Portfolio" />
+    <!-- Open Graph (link previews on LinkedIn, Facebook, WhatsApp, Discord, Slack…) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Adarsh Thapa" />
+    <meta property="og:title" content="Adarsh Thapa — Full Stack Engineer in Kathmandu, Nepal" />
     <meta
       property="og:description"
-      content="An immersive 3D journey from the stars to my home in Thapa Colony — built with Three.js. Frontend Developer from Kathmandu, Nepal."
+      content="From Tamghas, Gulmi to Kathmandu: full stack engineer at Breadcrumb Technologies and founder of CareerKyt, a free career and paperwork platform for Nepal."
     />
     <meta property="og:url" content="https://adarshthapa.com.np/" />
-    <meta property="og:image" content="https://adarshthapa.com.np/textures/photo/adarsh.png" />
-    <meta property="og:image:alt" content="Adarsh Thapa — Frontend Developer" />
+    <meta property="og:image" content="https://adarshthapa.com.np/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Adarsh Thapa, full stack engineer in Kathmandu, with a line drawing of Resunga and Dhaulagiri." />
     <meta property="og:locale" content="en_US" />
+    <meta property="profile:first_name" content="Adarsh" />
+    <meta property="profile:last_name" content="Thapa" />
 
-    <!-- Twitter / X card -->
+    <!-- X / Twitter card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Adarsh Thapa — Frontend Developer | Immersive 3D Portfolio" />
+    <meta name="twitter:title" content="Adarsh Thapa — Full Stack Engineer in Kathmandu, Nepal" />
     <meta
       name="twitter:description"
-      content="An immersive 3D journey from the stars to my home in Thapa Colony — built with Three.js."
+      content="From Tamghas, Gulmi to Kathmandu: full stack engineer at Breadcrumb Technologies and founder of CareerKyt."
     />
-    <meta name="twitter:image" content="https://adarshthapa.com.np/textures/photo/adarsh.png" />
+    <meta name="twitter:image" content="https://adarshthapa.com.np/og.png" />
+    <meta name="twitter:image:alt" content="Adarsh Thapa, full stack engineer in Kathmandu, with a line drawing of Resunga and Dhaulagiri." />
 
-    <!-- Structured data: tells Google exactly WHO this site is about. -->
+    <!-- Structured data: who this site is about, where he works and studied, and what he founded. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Adarsh Thapa",
-        "jobTitle": "Frontend Developer",
-        "description": "Frontend Developer from Kathmandu, Nepal, working toward full-stack development.",
-        "url": "https://adarshthapa.com.np/",
-        "image": "https://adarshthapa.com.np/textures/photo/adarsh.png",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Kathmandu",
-          "addressCountry": "NP"
-        },
-        "alumniOf": [
+        "@graph": [
           {
-            "@type": "CollegeOrUniversity",
-            "name": "Herald College Kathmandu"
+            "@type": "WebSite",
+            "@id": "https://adarshthapa.com.np/#website",
+            "url": "https://adarshthapa.com.np/",
+            "name": "Adarsh Thapa",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://adarshthapa.com.np/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://adarshthapa.com.np/#profile",
+            "url": "https://adarshthapa.com.np/",
+            "name": "Adarsh Thapa — Full Stack Engineer in Kathmandu, Nepal",
+            "isPartOf": { "@id": "https://adarshthapa.com.np/#website" },
+            "mainEntity": { "@id": "https://adarshthapa.com.np/#person" },
+            "dateModified": "2026-12-17"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://adarshthapa.com.np/#person",
+            "name": "Adarsh Thapa",
+            "alternateName": "आदर्श थापा",
+            "givenName": "Adarsh",
+            "familyName": "Thapa",
+            "url": "https://adarshthapa.com.np/",
+            "image": "https://adarshthapa.com.np/textures/photo/adarsh.png",
+            "jobTitle": "Full Stack Engineer",
+            "description": "Full stack engineer in Kathmandu, Nepal, from Tamghas, Gulmi. Builds integrations, APIs and web products in TypeScript across Node.js, Express, React and Next.js.",
+            "worksFor": { "@type": "Organization", "name": "Breadcrumb Technologies" },
+            "alumniOf": { "@type": "CollegeOrUniversity", "name": "Herald College Kathmandu" },
+            "homeLocation": { "@type": "Place", "name": "Tamghas, Gulmi, Nepal" },
+            "address": { "@type": "PostalAddress", "addressLocality": "Kathmandu", "addressCountry": "NP" },
+            "nationality": { "@type": "Country", "name": "Nepal" },
+            "knowsAbout": [
+              "Full Stack Development", "TypeScript", "JavaScript", "Node.js", "Express", "React", "Next.js",
+              "PostgreSQL", "Prisma", "Supabase", "AWS S3", "DynamoDB", "OAuth 2.0", "REST APIs", "WebSockets",
+              "Figma Plugin API", "MJML", "Puppeteer", "GitHub Actions"
+            ],
+            "knowsLanguage": ["ne", "en"],
+            "sameAs": ["https://github.com/adarshthapa111", "https://careerkyt.com"]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://careerkyt.com/#organization",
+            "name": "CareerKyt",
+            "url": "https://careerkyt.com",
+            "description": "A free platform for work and paperwork in Nepal: CV builder, documents, jobs, Lok Sewa, Nepali calendar and calculators.",
+            "founder": { "@id": "https://adarshthapa.com.np/#person" }
           }
-        ],
-        "knowsAbout": [
-          "Frontend Development", "React", "Next.js", "TypeScript", "JavaScript",
-          "Three.js", "Tailwind CSS", "Node.js", "Web Development"
-        ],
-        "sameAs": [
-          "https://github.com/Adarsh2003Thapa",
-          "https://adarshthapa.com.np/"
         ]
       }
     </script>
 
-    <!-- Fonts: Fraunces (characterful display serif) + Inter (clean UI sans) -->
+    <!-- Fonts: Fraunces (display serif), Inter (text), Noto Serif Devanagari (Nepali). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..900;1,9..144,500..900&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..700,0..100&family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <!-- Fallback for crawlers / browsers without JavaScript or WebGL. -->
-    <noscript>
-      <div style="padding: 3rem; max-width: 60ch; margin: 0 auto; text-align: center">
-        <h1>Adarsh Thapa — Frontend Developer</h1>
-        <p>
-          An immersive 3D portfolio built with Three.js — a journey from the solar
-          system down to my home in Kathmandu, Nepal. This experience needs
-          JavaScript and WebGL. Meanwhile, find me on
-          <a href="https://github.com/Adarsh2003Thapa">GitHub</a> or at
-          <a href="https://adarshthapa.com.np/">adarshthapa.com.np</a>.
-        </p>
-      </div>
-    </noscript>
-
-    <!-- Loading screen, hidden once assets finish loading. -->
-    <div id="loading">
-      <p class="loading-label">Entering orbit…</p>
-      <div class="loading-track"><div id="loading-bar"></div></div>
-    </div>
-
-    <!-- White flash used to hide the space -> surface scene swap. -->
-    <div id="transition-fade"></div>
-
-    <!-- The single 3D canvas. Everything is rendered here. -->
-    <canvas class="webgl"></canvas>
-
-    <!-- Scroll hint shown on load -->
-    <div class="scroll-hint">scroll to explore ↓</div>
-
-    <!--
-      HTML overlay. Each <section> is one screen tall, so together they
-      create the page's scroll height. The canvas stays fixed behind them
-      while scrolling drives the 3D camera (see Navigation.ts).
-    -->
-    <main class="overlay">
-      <section class="panel" data-section="intro">
-        <div class="panel-content">
-          <p class="eyebrow reveal">Hi, I'm</p>
-          <h1 class="reveal">Adarsh Thapa</h1>
-          <p class="lead reveal">Frontend Developer</p>
-          <p class="tagline reveal">A journey from the stars to my world.</p>
-        </div>
-      </section>
-
-      <section class="panel align-left" data-section="solar">
-        <div class="panel-content">
-          <span class="chapter reveal">Chapter I</span>
-          <h2 class="reveal">The Solar System</h2>
-          <p class="reveal">
-            Keep scrolling. We're travelling inward, past the planets, toward one
-            small blue world.
-          </p>
-        </div>
-      </section>
-
-      <section class="panel align-right" data-section="earth">
-        <div class="panel-content">
-          <span class="chapter reveal">Chapter II</span>
-          <h2 class="reveal">Approaching Earth</h2>
-          <p class="reveal">
-            Home. Hold on — we're about to dive straight through the clouds…
-          </p>
-        </div>
-      </section>
-
-      <section class="panel" data-section="surface">
-        <div class="panel-content">
-          <span class="chapter reveal">Chapter III</span>
-          <h2 class="reveal">Thapa Colony</h2>
-          <p class="reveal">
-            We break through the clouds and the ship glides in over my family's
-            little colony…
-          </p>
-        </div>
-      </section>
-
-      <section class="panel align-right" data-section="colony">
-        <div class="panel-content">
-          <span class="chapter reveal">Almost Home</span>
-          <h2 class="reveal">Down the Street</h2>
-          <p class="reveal">
-            Past every family home — Sabitra, Sandeep, Sangita — all the way to
-            the house at the end of the road, where it lands.
-          </p>
-        </div>
-      </section>
-
-      <section class="panel align-left" data-section="welcome">
-        <div class="panel-content">
-          <span class="chapter reveal">Inside</span>
-          <h2 class="reveal">Welcome In</h2>
-          <p class="reveal">
-            I'm Adarsh — a Frontend Developer from Kathmandu. You're standing in
-            the hall of my home.
-          </p>
-        </div>
-      </section>
-
-      <section class="panel align-right" data-section="rooms">
-        <div class="panel-content">
-          <span class="chapter reveal">Explore</span>
-          <h2 class="reveal">Four Doors</h2>
-          <p class="reveal">
-            Click a door to step inside — Skills on the left, Projects straight
-            ahead, About Me on the right… and one passcode-locked room behind you.
-          </p>
-          <nav class="links reveal">
-            <a href="https://github.com/Adarsh2003Thapa" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://adarshthapa.com.np/" target="_blank" rel="noopener">Portfolio</a>
-          </nav>
-        </div>
-      </section>
-    </main>
-
-    <script type="module" src="/src/main.ts"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

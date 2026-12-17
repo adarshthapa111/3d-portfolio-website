@@ -1,0 +1,54 @@
+.list {
+  margin: 0;
+}
+
+.title {
+  margin-bottom: 14px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.list ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: minmax(110px, 40%) 1fr;
+  align-items: center;
+  gap: 14px;
+}
+
+.label {
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Thin bar, square at the baseline, rounded at its end. */
+.bar {
+  flex: none;
+  /* Scaled within the room left after the number, so every bar keeps its true proportion. */
+  width: calc((100% - 56px) * var(--r));
+  min-width: 3px;
+  height: 10px;
+  border-radius: 0 4px 4px 0;
+  background: var(--crimson);
+}
+
+.value {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,163 @@
+.root {
+  --rail: 0;
+  --page: 0;
+}
+
+/* ---------- Small screens: a prayer-flag line under the navigation ---------- */
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 51;
+  height: 3px;
+  pointer-events: none;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  transform: scaleX(var(--page));
+  transform-origin: left;
+  background: linear-gradient(
+    90deg,
+    var(--flag-blue) 0 20%,
+    var(--flag-white) 0 40%,
+    var(--flag-red) 0 60%,
+    var(--flag-green) 0 80%,
+    var(--flag-yellow) 0
+  );
+}
+
+/* ---------- Wide screens: the rail of stops ---------- */
+.rail {
+  display: none;
+}
+
+@media (min-width: 1420px) {
+  .bar {
+    display: none;
+  }
+
+  .rail {
+    position: fixed;
+    top: 50%;
+    right: 26px;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+    translate: 0 -50%;
+    padding: 14px 12px;
+    border-radius: 16px;
+    background: rgb(246 241 231 / 0.86);
+    box-shadow: 0 10px 30px -18px rgb(23 32 58 / 0.45), 0 0 0 1px var(--line);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--ink-3);
+    transition: opacity 0.35s var(--ease), translate 0.35s var(--ease);
+  }
+
+  /* Out of the way on the first screen. */
+  .rail[data-hidden] {
+    opacity: 0;
+    translate: 12px -50%;
+    pointer-events: none;
+  }
+}
+
+.end {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.end svg {
+  color: var(--crimson);
+}
+
+.track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The path itself, and how much of it you've walked. */
+.track::before,
+.track::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: 5px;
+  width: 2px;
+  border-radius: 2px;
+}
+
+.track::before {
+  background: var(--line-strong);
+}
+
+.track::after {
+  bottom: auto;
+  height: calc((100% - 12px) * var(--rail));
+  background: var(--crimson);
+}
+
+.track a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper);
+  transition: transform 0.25s var(--ease), border-color 0.25s, background-color 0.25s;
+}
+
+.label {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  opacity: 0;
+  translate: 6px 0;
+  transition: opacity 0.2s, translate 0.2s var(--ease);
+  white-space: nowrap;
+}
+
+.track a:hover .label,
+.track a:focus-visible .label,
+.track a[aria-current] .label {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.track a[aria-current] .label {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.track a[aria-current] .dot {
+  border-color: var(--crimson);
+  background: var(--crimson);
+  transform: scale(1.2);
+}
+
+.track a:hover .dot {
+  border-color: var(--crimson);
+}
