@@ -1,4 +1,4 @@
-import { FLAG_ORDER, work, type CaseStudy as CaseStudyData } from '../../data/profile'
+import { FLAG_ORDER, work, type Campaign, type CaseStudy as CaseStudyData } from '../../data/profile'
 import { devaIndex } from '../../lib/format'
 import { Icon } from '../ui/Icon'
 import { Khukuri } from '../ui/Khukuri'
@@ -63,7 +63,7 @@ export function Experience() {
         </Reveal>
 
         <ol className={s.list} role="list">
-          {work.campaigns.map((c, i) => (
+          {(work.campaigns as Campaign[]).map((c, i) => (
             <Reveal as="li" key={c.org} className={s.campaign}>
               <svg className={s.pennant} viewBox="0 0 26 40" aria-hidden="true" focusable="false">
                 <rect className={s.pole} x="0" y="0" width="2.5" height="40" rx="1" />
@@ -91,11 +91,21 @@ export function Experience() {
                 {c.caseStudy ? (
                   <CaseStudy study={c.caseStudy} org={c.org} />
                 ) : (
-                  <ul className={s.highlights}>
-                    {c.highlights.map((h) => (
-                      <li key={h}>{h}</li>
-                    ))}
-                  </ul>
+                  c.highlights && (
+                    <ul className={s.highlights}>
+                      {c.highlights.map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ul>
+                  )
+                )}
+                {c.more && (
+                  <p className={s.more}>
+                    <a href={c.more.href}>
+                      {c.more.label}
+                      <Icon name="arrowRight" size={16} />
+                    </a>
+                  </p>
                 )}
                 <TagList items={c.stack} label={`Tech used at ${c.org}`} />
               </article>

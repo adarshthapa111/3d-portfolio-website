@@ -141,4 +141,8 @@
   .spire {
     width: 96px;
   }
+
+  .tier {
+    padding: 18px 16px 16px;
+  }
 }

@@ -146,6 +146,15 @@
   .home {
     max-width: 520px;
   }
+
+  /* Stacked, the hero has just said where I'm based, where I work and what I'm building. */
+  .facts div:not(:last-child) {
+    display: none;
+  }
+
+  .stats {
+    margin-top: 40px;
+  }
 }
 
 @media (max-width: 520px) {

@@ -1,3 +1,5 @@
+@import './fonts.css';
+
 /* ==========================================================================
    Design tokens — one place to retheme the whole site.
    Palette: lokta-paper whites, Himalayan night inks, Nepal crimson, and the
@@ -14,7 +16,7 @@
   /* Ink */
   --ink: #17203a;
   --ink-2: #3d4661;
-  --ink-3: #6b7288;
+  --ink-3: #5f667c; /* the lightest text: still 4.5:1 or better on every paper tone */
   --line: rgb(23 32 58 / 0.12);
   --line-strong: rgb(23 32 58 / 0.22);
 
@@ -28,7 +30,7 @@
   --flag-blue: #2457a6;
   --flag-white: #fbf8f1;
   --flag-red: #c4372c;
-  --flag-green: #2f7d52;
+  --flag-green: #2e7a50;
   --flag-yellow: #e8b12f;
 
   /* Type */

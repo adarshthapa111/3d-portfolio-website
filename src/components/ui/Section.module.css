@@ -1,7 +1,7 @@
 .section {
   position: relative;
   overflow: clip;
-  padding-block: clamp(88px, 12vw, 150px);
+  padding-block: clamp(64px, 12vw, 150px);
 }
 
 .paper-2 {
@@ -37,7 +37,7 @@
 
 /* ---------- Heading ---------- */
 .heading {
-  margin-bottom: clamp(44px, 6vw, 72px);
+  margin-bottom: clamp(32px, 6vw, 72px);
 }
 
 .meta {

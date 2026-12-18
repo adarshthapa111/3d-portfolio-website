@@ -19,9 +19,9 @@
   color: var(--ink-2);
 }
 
-/* Tints itself from the card's text colour, so it works on every flag. */
+/* A deeper shade of whichever flag it hangs on, so both light and dark text stay easy to read. */
 .onTone {
-  background: color-mix(in srgb, currentColor 14%, transparent);
+  background: rgb(0 0 0 / 0.14);
   color: inherit;
 }
 

@@ -256,4 +256,9 @@ li:hover .media img {
   .early li {
     grid-template-columns: 1fr;
   }
+
+  /* The name is right below the cover, so it can be a band rather than a picture. */
+  .media {
+    aspect-ratio: 5 / 2;
+  }
 }

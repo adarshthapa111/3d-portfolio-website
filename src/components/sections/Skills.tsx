@@ -1,5 +1,6 @@
 import { skills } from '../../data/profile'
 import { FlagCard, FlagLine } from '../ui/FlagCard'
+import { Icon } from '../ui/Icon'
 import { Mandala } from '../ui/Mandala'
 import { Section } from '../ui/Section'
 import { TagList } from '../ui/Tag'
@@ -9,7 +10,7 @@ import s from './Skills.module.css'
 export function Skills() {
   return (
     <Section stopId="skills" title={skills.title} lead={skills.lead}>
-      <FlagLine minWidth={200} className={s.line}>
+      <FlagLine minWidth={200} label="Skills, by element" className={s.line}>
         {skills.groups.map((group) => (
           <FlagCard key={group.tone} tone={group.tone} variant="solid">
             <div className={s.flag}>
@@ -24,6 +25,9 @@ export function Skills() {
           </FlagCard>
         ))}
       </FlagLine>
+      <p className={s.hint} aria-hidden="true">
+        Swipe along the string <Icon name="arrowRight" size={15} />
+      </p>
     </Section>
   )
 }

@@ -44,3 +44,50 @@
 .flag li span {
   font-size: 12.5px;
 }
+
+.hint {
+  display: none;
+}
+
+/* On a phone the five flags stay on one string, as they would on a hillside, and you swipe
+   along it. The next flag peeks in from the edge so it's clear there is more. */
+@media (max-width: 640px) {
+  /* [role] outweighs the global list reset, which would take the padding (and the pegs) away. */
+  .line[role='list'] {
+    display: flex;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 26px var(--gutter) 10px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .line::-webkit-scrollbar {
+    display: none;
+  }
+
+  .line > li {
+    flex: 0 0 min(78%, 300px);
+    scroll-snap-align: start;
+  }
+
+  .line:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .medallion {
+    width: 44px;
+    margin: 6px auto 2px;
+  }
+
+  .hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    color: var(--ink-3);
+    font-size: 13.5px;
+  }
+}

@@ -247,6 +247,26 @@
   font-weight: 500;
 }
 
+/* A way into the rest of the story. */
+.more {
+  margin: 4px 0 22px;
+}
+
+.more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--crimson);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--crimson) 35%, transparent);
+  text-underline-offset: 4px;
+}
+
+.more a:hover {
+  text-decoration-color: currentColor;
+}
+
 /* What I built: six pieces of work, two or three to a row. */
 .built {
   display: grid;
@@ -295,18 +315,64 @@
   }
 }
 
+/* On a phone the pipeline becomes a short numbered list down a coloured edge,
+   and the platforms one line of text. */
 @media (max-width: 560px) {
   .flow {
     grid-template-columns: 1fr;
+    gap: 6px;
   }
 
-  /* Stacked, the arrows point down. */
+  .flow li {
+    display: block;
+    padding: 6px 0 6px 14px;
+    border-top: 0;
+    border-left: 3px solid var(--tone);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
   .flow li + li::before,
   .flow li:nth-child(3)::before {
+    display: none;
+  }
+
+  .stepIndex {
+    margin-right: 8px;
+  }
+
+  .flow li > span:last-child {
     display: block;
-    top: -13px;
-    left: 50%;
-    transform: translateX(-50%) rotate(135deg);
+    margin-top: 2px;
+  }
+
+  .platforms {
+    display: block;
+    margin: 14px 0 24px;
+    color: var(--ink-2);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .platform {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font-size: inherit;
+  }
+
+  .platform + .platform::before {
+    content: ', ';
+    font-weight: 400;
+  }
+
+  .platform + .platformsLabel::before {
+    content: ' ';
+  }
+
+  .built {
+    gap: 16px;
   }
 }
 

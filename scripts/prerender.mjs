@@ -15,6 +15,9 @@ const HEADS = {
       'How Adarsh Thapa built and runs CareerKyt, a free career and paperwork platform for Nepal: a tour of its screens, 28-day traffic from Google Analytics and Search Console, what’s inside and how it’s built.',
     url: `${SITE}/careerkyt`,
     type: 'article',
+    image: `${SITE}/og-careerkyt.png`,
+    imageAlt:
+      'CareerKyt case study by Adarsh Thapa: 9,137 clicks from Google and 10,769 visitors in 28 days, beside the CareerKyt home screen.',
     jsonld: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -108,6 +111,21 @@ function withHead(html, head) {
     `<meta name="twitter:description" content="${attr(head.description)}" />`,
     'twitter:description',
   )
+  if (head.image) {
+    html = swap(html, meta('property', 'og:image'), `<meta property="og:image" content="${head.image}" />`, 'og:image')
+    html = swap(
+      html,
+      meta('name', 'twitter:image'),
+      `<meta name="twitter:image" content="${head.image}" />`,
+      'twitter:image',
+    )
+    for (const [key, name] of [
+      ['property', 'og:image:alt'],
+      ['name', 'twitter:image:alt'],
+    ]) {
+      html = swap(html, meta(key, name), `<meta ${key}="${name}" content="${attr(head.imageAlt)}" />`, name)
+    }
+  }
   html = swap(
     html,
     /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
@@ -125,7 +143,10 @@ for (const path of paths) {
   const head = HEADS[path]
   if (path !== '/' && !head) throw new Error(`prerender: no head (title, description…) set for ${path}`)
   const app = render(path)
-  const html = (head ? withHead(template, head) : template).replace(marker, `<div id="root" data-page="${path}">${app}</div>`)
+  const html = (head ? withHead(template, head) : template).replace(
+    marker,
+    `<div id="root" data-page="${path}">${app}</div>`,
+  )
   const out = new URL(path === '/' ? 'dist/index.html' : `dist${path}/index.html`, root)
   await mkdir(new URL('./', out), { recursive: true })
   await writeFile(out, html)

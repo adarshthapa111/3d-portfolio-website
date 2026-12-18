@@ -103,6 +103,7 @@ export function CareerKytShowcase({ variant = 'full' }: ShowcaseProps) {
   const t = c.traffic
   const full = variant === 'full'
   const Name = full ? 'h1' : 'h3'
+  const growth = t.headline.find((m) => m.label.includes('Google search'))?.note
 
   return (
     <article className={s.showcase} aria-labelledby="careerkyt-title">
@@ -128,59 +129,61 @@ export function CareerKytShowcase({ variant = 'full' }: ShowcaseProps) {
           </p>
         </Reveal>
 
-        <Reveal className={s.coverAside} delay={100}>
-          <ul className={s.promises} role="list" aria-label="CareerKyt's promises">
-            {c.promises.map((promise) => (
-              <li key={promise}>
-                <Icon name="check" size={15} />
-                {promise}
-              </li>
-            ))}
-          </ul>
-          <dl className={s.usage}>
-            {c.usage.map((u) => (
-              <div key={u.label}>
-                <dt>{u.label}</dt>
-                <dd>
-                  <CountUp value={u.value} />
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className={s.usageNote}>Counted on the CareerKyt home page, December 2026.</p>
-          <Button href={c.url} icon="arrowUpRight" className={s.visit}>
-            Visit careerkyt.com
-          </Button>
-        </Reveal>
-      </div>
-
-      {!full && (
-        <section className={s.teaser} aria-labelledby="ck-teaser">
-          <div className={s.blockHead}>
-            <h4 id="ck-teaser" className={s.blockTitle}>
-              Last 28 days
-            </h4>
-            <p className={s.blockMeta}>{t.period}</p>
-          </div>
-          <dl className={s.kpis}>
-            {t.headline.map((m) => (
-              <div key={m.label}>
-                <dt>{m.label}</dt>
-                <dd className={s.kpiValue}>
-                  <CountUp value={m.value} />
-                </dd>
-                {m.note && <dd className={s.kpiNote}>{m.note}</dd>}
-              </div>
-            ))}
-          </dl>
-          <div className={s.teaserActions}>
-            <Button href="/careerkyt" icon="arrowRight">
-              Read the full case study
+        {full ? (
+          <Reveal className={s.coverAside} delay={100}>
+            <ul className={s.promises} role="list" aria-label="CareerKyt's promises">
+              {c.promises.map((promise) => (
+                <li key={promise}>
+                  <Icon name="check" size={15} />
+                  {promise}
+                </li>
+              ))}
+            </ul>
+            <dl className={s.usage}>
+              {c.usage.map((u) => (
+                <div key={u.label}>
+                  <dt>{u.label}</dt>
+                  <dd>
+                    <CountUp value={u.value} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className={s.usageNote}>Counted on the CareerKyt home page, December 2026.</p>
+            <Button href={c.url} icon="arrowUpRight" className={s.visit}>
+              Visit careerkyt.com
             </Button>
-            <p>A tour of seven screens, the daily traffic chart, what’s inside and how it’s built.</p>
-          </div>
-        </section>
-      )}
+          </Reveal>
+        ) : (
+          // On the home page: the last 28 days in four numbers, and the way into the case study.
+          <Reveal className={s.coverAside} delay={100}>
+            <p className={s.asideHead}>
+              <span>Last 28 days</span>
+              <span>{t.period}</span>
+            </p>
+            <dl className={s.usage}>
+              {t.headline.map((m) => (
+                <div key={m.label}>
+                  <dt>{m.label}</dt>
+                  <dd>
+                    <CountUp value={m.value} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {growth && (
+              <p className={s.usageNote}>Clicks from Google: {growth}. Google Analytics and Search Console.</p>
+            )}
+            <Button href="/careerkyt" icon="arrowRight" className={s.visit}>
+              Read the case study
+            </Button>
+            <a className={s.visitLink} href={c.url} target="_blank" rel="noopener noreferrer">
+              Visit careerkyt.com
+              <Icon name="arrowUpRight" size={14} />
+            </a>
+          </Reveal>
+        )}
+      </div>
 
       {full && (
         <>

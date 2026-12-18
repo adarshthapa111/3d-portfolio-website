@@ -108,8 +108,10 @@ export interface Campaign {
   period: string
   summary: string
   /** Shown as a list when there's no case study. */
-  highlights: string[]
+  highlights?: string[]
   caseStudy?: CaseStudy
+  /** Where the rest of the story is told, e.g. a case study page. */
+  more?: { href: string; label: string }
   stack: string[]
 }
 
@@ -123,7 +125,7 @@ export const work = {
       place: 'Kupondole, Lalitpur',
       period: 'Oct 2024 – Present',
       summary:
-        'Breadcrumb makes an email design product that runs inside Figma. Designers lay out an email in Figma; the plugin turns it into production-ready HTML email and sends it to the team’s email platform. I build the plugin, the integrations and the AI tools around it.',
+        'Breadcrumb makes an email design product that runs inside Figma. I build the plugin, the integrations and the AI tools around it.',
       caseStudy: {
         flow: [
           { title: 'Design in Figma', detail: 'Designers lay out the email with their own components.' },
@@ -201,12 +203,10 @@ export const work = {
       orgHref: 'https://careerkyt.com',
       place: 'Kathmandu',
       period: 'Aug 2026 – Present',
-      summary: 'My own product: a free platform for work and paperwork in Nepal, built, shipped and run by me.',
-      highlights: [
-        'Built a CV builder with 18 designs, 37 legal and office document generators, a daily jobs feed, Lok Sewa deadlines, a Nepali calendar and 29 calculators and tools.',
-        'Wrote daily data pipelines on GitHub Actions that read jobs from 36 employers’ careers pages, each behind a health check so a broken parser never expires a listing.',
-        'Every release passes 492 automated checks and 16 verification suites, most of them driving the site in headless Chrome with Puppeteer.',
-      ],
+      summary:
+        'My own product: a free platform for work and paperwork in Nepal, built, shipped and run by me. It has a CV builder, 37 document generators, a daily jobs feed from 36 employers and 492 automated checks behind every release.',
+      // The detail lives in Expeditions and on /careerkyt; here it's one line and a way in.
+      more: { href: '/careerkyt', label: 'Read the case study' },
       stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Supabase', 'GitHub Actions', 'Puppeteer'],
     },
   ] satisfies Campaign[],

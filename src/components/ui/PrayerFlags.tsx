@@ -47,7 +47,8 @@ export function PrayerFlags({
     return {
       x: 2 * u * t * cx0 + t * t * width,
       y: u * u * from + 2 * u * t * cy0 + t * t * to,
-      angle: (Math.atan2(2 * u * (cy0 - from) + 2 * t * (to - cy0), 2 * u * cx0 + 2 * t * (width - cx0)) * 180) / Math.PI,
+      angle:
+        (Math.atan2(2 * u * (cy0 - from) + 2 * t * (to - cy0), 2 * u * cx0 + 2 * t * (width - cx0)) * 180) / Math.PI,
     }
   }
   const height = Math.max(from, to, (from + to) / 2 + sag) + flagHeight + 12

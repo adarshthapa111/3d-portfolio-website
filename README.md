@@ -46,8 +46,11 @@ commit the new `public/Adarsh_Thapa_CV.pdf`. Keep its figures in step with `prof
 Pages are listed in **`src/routes.ts`**: `/` (the journey) and `/careerkyt` (the full
 CareerKyt case study; the home page shows a summary that links to it). `npm run build`
 renders each one to HTML (`scripts/prerender.mjs`), which is also where a new page gets its
-own title, description, canonical URL and structured data. Add it to
+own title, description, canonical URL, share image and structured data. Add it to
 `public/sitemap.xml` too, and to the rewrites in `vercel.json`.
+
+Share images (1200×630) are `public/og.png` (home) and `public/og-careerkyt.png`. When
+CareerKyt's numbers change, remake the second one so it doesn't show old figures.
 
 ## How it's organised
 
@@ -57,6 +60,7 @@ src/
     profile.ts          all the content
     journey.ts          the journey: one stop per section, with its Nepali word and place
   styles/global.css     design tokens (colours, type, spacing) + base styles
+  styles/fonts.css      the three fonts, served from public/fonts (no Google Fonts request)
   lib/                  small helpers: seeded random, formatting, in-view hooks
   components/
     ui/                 reusable building blocks

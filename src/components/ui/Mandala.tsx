@@ -86,7 +86,14 @@ function renderRing(ring: Ring, key: number) {
         <g key={key} fill="currentColor" stroke="none">
           {Array.from({ length: ring.count }, (_, i) => {
             const a = (i + (ring.offset ?? 0)) * step
-            return <circle key={i} cx={(Math.sin(a) * ring.r).toFixed(2)} cy={(-Math.cos(a) * ring.r).toFixed(2)} r={ring.size} />
+            return (
+              <circle
+                key={i}
+                cx={(Math.sin(a) * ring.r).toFixed(2)}
+                cy={(-Math.cos(a) * ring.r).toFixed(2)}
+                r={ring.size}
+              />
+            )
           })}
         </g>
       )
@@ -112,7 +119,15 @@ interface MandalaProps {
  * A mandala generated from concentric rings: lotus petals, dots and rays.
  * It draws in `currentColor`, so set `color` to tint it.
  */
-export function Mandala({ variant = 'lotus', rings, spin = 0, reverse, strokeWidth = 0.7, className, style }: MandalaProps) {
+export function Mandala({
+  variant = 'lotus',
+  rings,
+  spin = 0,
+  reverse,
+  strokeWidth = 0.7,
+  className,
+  style,
+}: MandalaProps) {
   const ref = useRef<SVGSVGElement>(null)
   const visible = useInView(ref, { rootMargin: '120px' })
   const art = useMemo(() => (rings ?? MANDALAS[variant]).map(renderRing), [rings, variant])
