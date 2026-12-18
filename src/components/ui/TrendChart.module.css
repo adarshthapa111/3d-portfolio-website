@@ -205,3 +205,30 @@
   text-align: right;
   color: var(--ink);
 }
+
+/* Entrance: the line draws left to right, then the wash fills in under it and the
+   best day is marked. Before JavaScript runs (or with reduced motion) it is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .line {
+    /* pathLength=1 on the path: one dash the length of the whole line. */
+    stroke-dasharray: 1 2;
+    transition: stroke-dashoffset 1.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .area {
+    transition: opacity 0.9s ease 1s;
+  }
+
+  .best {
+    transition: opacity 0.5s ease 1.6s;
+  }
+
+  :global(.js) .chart:not([data-shown]) .line {
+    stroke-dashoffset: 1.02;
+  }
+
+  :global(.js) .chart:not([data-shown]) .area,
+  :global(.js) .chart:not([data-shown]) .best {
+    opacity: 0;
+  }
+}

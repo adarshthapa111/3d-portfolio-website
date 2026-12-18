@@ -1,6 +1,7 @@
-import { useMemo } from 'react'
+import { useMemo, useRef, type CSSProperties } from 'react'
 import { FLAG_ORDER } from '../../data/profile'
 import { cx } from '../../lib/format'
+import { useInView } from '../../lib/useInView'
 import { ridgeHeights, SEGMENTS, WIDTH, type RidgeLayer } from './MountainRange'
 import s from './Skyline.module.css'
 
@@ -26,12 +27,23 @@ interface SkylineProps {
   className?: string
 }
 
+/** How far (px) the nearest ridge rises ahead of the farthest as the page scrolls. */
+const PARALLAX = 48
+
 /**
  * A skyline drawn as a single ink line per ridge, like a sketch of the view
  * from a particular place, with labelled points on it. Each ridge is filled
  * with the page colour, so nearer hills hide the ranges behind them.
+ *
+ * On load the ridges draw themselves left to right, farthest first, and then the
+ * points drop in. While scrolling, nearer ridges move a little faster than far ones.
  */
 export function Skyline({ layers, markers = [], height = 220, className }: SkylineProps) {
+  const ref = useRef<HTMLDivElement>(null)
+  // The little flags only flutter while the skyline is on screen.
+  const onScreen = useInView(ref)
+  const depth = (layer: number) => (layers.length > 1 ? -(layer / (layers.length - 1)) * PARALLAX : 0)
+
   const ridges = useMemo(
     () =>
       layers.map((layer) => {
@@ -58,18 +70,29 @@ export function Skyline({ layers, markers = [], height = 220, className }: Skyli
   })
 
   return (
-    <div className={cx(s.skyline, className)} aria-hidden="true">
-      <svg viewBox={`0 0 ${WIDTH} ${height}`} preserveAspectRatio="none" focusable="false">
-        {layers.map((layer, i) => (
-          <g key={i}>
-            <path d={ridges[i].area} className={s.area} />
-            <path d={ridges[i].line} className={s.line} style={{ stroke: layer.color }} />
-          </g>
-        ))}
-      </svg>
+    <div ref={ref} className={cx(s.skyline, className)} data-paused={onScreen ? undefined : ''} aria-hidden="true">
+      {/* One drawing per ridge, back to front, so each can be drawn in and moved on its own. */}
+      {layers.map((layer, i) => (
+        <svg
+          key={i}
+          className={s.layer}
+          viewBox={`0 0 ${WIDTH} ${height}`}
+          preserveAspectRatio="none"
+          focusable="false"
+          style={{ '--i': i, '--depth': depth(i) } as CSSProperties}
+        >
+          <path d={ridges[i].area} className={s.area} />
+          <path d={ridges[i].line} className={s.line} style={{ stroke: layer.color }} />
+        </svg>
+      ))}
 
       {placed.map((m) => (
-        <span key={m.label} className={cx(s.marker, m.home && s.home)} style={{ left: `${m.x}%`, top: `${m.y}%` }}>
+        <span
+          key={m.label}
+          className={cx(s.marker, m.home && s.home)}
+          style={{ left: `${m.x}%`, top: `${m.y}%`, '--i': m.layer, '--depth': depth(m.layer) } as CSSProperties}
+        >
+          {m.home && <span className={s.ping} />}
           {m.flags && (
             <svg className={s.flags} viewBox="0 0 64 26" focusable="false">
               <path d="M0 1Q32 16 64 8" />

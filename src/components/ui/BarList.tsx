@@ -1,4 +1,6 @@
+import { useRef, type CSSProperties } from 'react'
 import { cx } from '../../lib/format'
+import { useInView } from '../../lib/useInView'
 import s from './BarList.module.css'
 
 interface BarListProps {
@@ -12,12 +14,19 @@ interface BarListProps {
 /** Ranked horizontal bars: a name, a thin bar for size, and the number at its end. */
 export function BarList({ title, items, unit, className }: BarListProps) {
   const max = Math.max(...items.map((item) => item.value))
+  const ref = useRef<HTMLElement>(null)
+  // The bars grow out from the left, one after another, the first time they are seen.
+  const seen = useInView(ref, { once: true, rootMargin: '0px 0px -10% 0px' })
   return (
-    <figure className={cx(s.list, className)}>
+    <figure ref={ref} className={cx(s.list, className)} data-shown={seen ? '' : undefined}>
       <figcaption className={s.title}>{title}</figcaption>
       <ul role="list">
-        {items.map((item) => (
-          <li key={item.label} aria-label={`${item.label}: ${item.value.toLocaleString('en-US')} ${unit}`}>
+        {items.map((item, i) => (
+          <li
+            key={item.label}
+            style={{ '--i': i } as CSSProperties}
+            aria-label={`${item.label}: ${item.value.toLocaleString('en-US')} ${unit}`}
+          >
             <span className={s.label} aria-hidden="true">
               {item.label}
             </span>

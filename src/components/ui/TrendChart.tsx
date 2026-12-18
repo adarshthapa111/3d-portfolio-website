@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useInView } from '../../lib/useInView'
 import { cx } from '../../lib/format'
 import s from './TrendChart.module.css'
 
@@ -48,6 +49,8 @@ export function TrendChart({ title, values, start, unit, spans = [], splitAt, cl
   const wrapRef = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(720)
   const [active, setActive] = useState<number | null>(null)
+  // The line draws itself the first time the chart scrolls into view.
+  const seen = useInView(wrapRef, { once: true, rootMargin: '0px 0px -15% 0px' })
 
   useEffect(() => {
     const el = wrapRef.current
@@ -103,7 +106,7 @@ export function TrendChart({ title, values, start, unit, spans = [], splitAt, cl
   const tipLeft = active !== null ? Math.min(Math.max(x(active), 70), width - 70) : 0
 
   return (
-    <div className={cx(s.chart, className)}>
+    <div className={cx(s.chart, className)} data-shown={seen ? '' : undefined}>
       {totals && narrow && (
         <p className={s.key}>
           <span>
@@ -189,9 +192,9 @@ export function TrendChart({ title, values, start, unit, spans = [], splitAt, cl
             </g>
           )}
 
-          <path className={s.line} d={line} />
+          <path className={s.line} d={line} pathLength={1} />
 
-          <g>
+          <g className={s.best}>
             <circle className={s.dot} cx={x(best)} cy={y(max)} r={4.5} />
             <text className={s.bestLabel} x={x(best) - 9} y={y(max) - 2} textAnchor="end">
               Best day · {fmt(max)}

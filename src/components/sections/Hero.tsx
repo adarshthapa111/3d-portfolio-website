@@ -61,11 +61,16 @@ export function Hero() {
         </div>
 
         <h1 className={s.name}>
-          <span>{person.firstName}</span>{' '}
+          {/* Each word slides up from behind its own edge; see .mask in the CSS. */}
+          <span className={s.mask}>
+            <span className={s.word}>{person.firstName}</span>
+          </span>{' '}
           <span className={s.photo} aria-hidden="true">
             <img src={person.avatar} alt="" width={360} height={360} fetchPriority="high" decoding="async" />
           </span>
-          <em>{person.lastName}</em>
+          <span className={s.mask}>
+            <em className={s.word}>{person.lastName}</em>
+          </span>
         </h1>
 
         <div className={s.below}>

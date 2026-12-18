@@ -1,5 +1,6 @@
 import type { Stat as StatData } from '../../data/profile'
 import { cx } from '../../lib/format'
+import { CountUp } from './CountUp'
 import s from './Stat.module.css'
 
 interface StatGridProps {
@@ -18,7 +19,9 @@ export function StatGrid({ stats, surface = 'paper', columns, className }: StatG
       {stats.map((stat) => (
         <div key={stat.label} className={s.stat}>
           <dt className={s.label}>{stat.label}</dt>
-          <dd className={s.value}>{stat.value}</dd>
+          <dd className={s.value}>
+            <CountUp value={stat.value} />
+          </dd>
         </div>
       ))}
     </dl>

@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent } from 'react'
 import { careerkyt, FLAG_ORDER } from '../../data/profile'
 import { cx, devaIndex } from '../../lib/format'
 import { BarList } from '../ui/BarList'
+import { CountUp } from '../ui/CountUp'
 import { BrowserFrame } from '../ui/BrowserFrame'
 import { Button } from '../ui/Button'
 import { DevaText } from '../ui/DevaText'
@@ -130,7 +131,9 @@ export function CareerKytShowcase() {
             {c.usage.map((u) => (
               <div key={u.label}>
                 <dt>{u.label}</dt>
-                <dd>{u.value}</dd>
+                <dd>
+                  <CountUp value={u.value} />
+                </dd>
               </div>
             ))}
           </dl>
@@ -165,7 +168,9 @@ export function CareerKytShowcase() {
           {t.headline.map((m) => (
             <div key={m.label}>
               <dt>{m.label}</dt>
-              <dd className={s.kpiValue}>{m.value}</dd>
+              <dd className={s.kpiValue}>
+                <CountUp value={m.value} />
+              </dd>
               {m.note && <dd className={s.kpiNote}>{m.note}</dd>}
             </div>
           ))}
@@ -188,7 +193,9 @@ export function CareerKytShowcase() {
           <Reveal as="dl" className={s.more} delay={100}>
             {t.more.map((m) => (
               <div key={m.label}>
-                <dd className={s.moreValue}>{m.value}</dd>
+                <dd className={s.moreValue}>
+                  <CountUp value={m.value} />
+                </dd>
                 <dt>{m.label}</dt>
                 {m.note && <dd className={s.moreNote}>{m.note}</dd>}
               </div>

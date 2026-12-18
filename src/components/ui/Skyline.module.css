@@ -2,7 +2,7 @@
   position: relative;
 }
 
-.skyline > svg {
+.layer {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -79,6 +79,17 @@
   color: var(--crimson);
 }
 
+.ping {
+  position: absolute;
+  left: -3.5px;
+  top: -3.5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--crimson);
+  opacity: 0;
+}
+
 .flags {
   position: absolute;
   left: 2px;
@@ -110,4 +121,127 @@
 }
 .yellow {
   fill: var(--flag-yellow);
+}
+
+/* ==========================================================================
+   Motion. Each ridge is revealed left to right; a ridge is a line across the
+   page, so that reads as a pen drawing it. Farthest first, ~0.25 s apart.
+   Each point then drops in: the dot, the hairline, the name.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .layer {
+    animation: draw 1.7s cubic-bezier(0.65, 0, 0.35, 1) calc(0.7s + var(--i) * 0.26s) both;
+  }
+
+  .marker {
+    /* Each point appears once its ridge has been drawn past it. */
+    --at: calc(1.75s + var(--i) * 0.26s);
+  }
+
+  .marker::before {
+    animation: pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--at) both;
+  }
+
+  .marker::after {
+    transform-origin: bottom;
+    animation: grow 0.45s var(--ease) calc(var(--at) + 0.12s) both;
+  }
+
+  .label {
+    animation: label-in 0.6s var(--ease) calc(var(--at) + 0.24s) both;
+  }
+
+  /* Home keeps a slow, quiet pulse. */
+  .ping {
+    animation: ping 2.8s cubic-bezier(0, 0, 0.2, 1) calc(var(--at) + 0.8s) infinite;
+  }
+
+  .flags rect {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: flutter 2.6s ease-in-out infinite alternate;
+  }
+  .flags rect:nth-of-type(even) {
+    animation-delay: -1.3s;
+  }
+
+  .skyline[data-paused] .flags rect,
+  .skyline[data-paused] .ping {
+    animation-play-state: paused;
+  }
+
+  /* Scrolling: nearer ridges (and their points) rise ahead of the far range. */
+  @supports (animation-timeline: scroll()) {
+    .layer {
+      animation:
+        draw 1.7s cubic-bezier(0.65, 0, 0.35, 1) calc(0.7s + var(--i) * 0.26s) both,
+        depth linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range:
+        normal,
+        0 100svh;
+    }
+
+    .marker {
+      animation: depth linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(-60px 100% -12px -12px);
+  }
+  to {
+    clip-path: inset(-60px -12px -12px -12px);
+  }
+}
+
+@keyframes depth {
+  to {
+    translate: 0 calc(var(--depth) * 1px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes label-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes ping {
+  0% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(4.5);
+  }
+}
+
+@keyframes flutter {
+  from {
+    transform: rotate(-7deg) skewX(-4deg);
+  }
+  to {
+    transform: rotate(6deg) skewX(4deg);
+  }
 }

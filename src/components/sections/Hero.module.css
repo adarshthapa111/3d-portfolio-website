@@ -92,12 +92,37 @@
 }
 
 .below {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
   gap: clamp(28px, 6vw, 96px);
   margin-top: clamp(26px, 4vh, 44px);
   padding-top: clamp(22px, 3vh, 30px);
-  border-top: 1px solid var(--line-strong);
+}
+
+/* The rule under the name: its own element so it can draw itself in. */
+.below::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--line-strong);
+  transform-origin: left center;
+}
+
+/* A word inside a window a little bigger than its glyphs (room for descenders and
+   the italic overhang), so it can rise from behind the window's lower edge. */
+.mask {
+  display: block;
+  overflow: hidden;
+  margin: -0.08em -0.14em -0.22em;
+  padding: 0.08em 0.14em 0.22em;
+}
+
+.word {
+  display: block;
 }
 
 .intro {
@@ -129,7 +154,9 @@
   border: 1px solid var(--line-strong);
   border-radius: 50%;
   color: var(--ink);
-  transition: border-color 0.2s, background-color 0.2s;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
 }
 
 .iconLink:hover {
@@ -186,23 +213,96 @@
 .view {
   height: clamp(170px, 17vw, 240px);
   margin-top: 24px;
+  /* The page's paper with its grain, averaged: as the ridges draw in, their fill
+     matches the paper around them instead of showing a lighter edge. */
+  --skyline-fill: rgb(242 237 228.6);
 }
 
-/* Load-in: a gentle rise. */
-.content > * {
-  animation: rise 0.9s var(--ease) both;
-}
-.content > :nth-child(2) {
-  animation-delay: 0.07s;
-}
-.content > :nth-child(3) {
-  animation-delay: 0.14s;
+/* ==========================================================================
+   Load-in, in one sequence: the greeting, the name rising word by word with the
+   face popping in between, the rule drawing across, then the rest settling.
+   Only transform and opacity move (the GPU handles both), so it stays smooth
+   on phones. The skyline draws itself afterwards (Skyline.module.css).
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .top {
+    animation: rise 0.8s var(--ease) both;
+  }
+
+  .word {
+    animation: word-up 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+  }
+
+  em.word {
+    animation-delay: 0.3s;
+  }
+
+  .photo {
+    animation: photo-in 0.9s cubic-bezier(0.34, 1.45, 0.64, 1) 0.22s both;
+  }
+
+  .below::before {
+    animation: draw-rule 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.45s both;
+  }
+
+  .lead {
+    animation: rise 0.9s var(--ease) 0.6s both;
+  }
+
+  .facts div {
+    animation: rise 0.8s var(--ease) both;
+  }
+  .facts div:nth-child(1) {
+    animation-delay: 0.68s;
+  }
+  .facts div:nth-child(2) {
+    animation-delay: 0.76s;
+  }
+  .facts div:nth-child(3) {
+    animation-delay: 0.84s;
+  }
+
+  /* While the page scrolls, the words lift away a little faster than the hills,
+     which gives the view its depth. Runs on the compositor where supported. */
+  @supports (animation-timeline: scroll()) {
+    .content {
+      animation: lift-away linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90svh;
+    }
+  }
 }
 
 @keyframes rise {
   from {
     opacity: 0;
     transform: translateY(16px);
+  }
+}
+
+@keyframes word-up {
+  from {
+    transform: translateY(135%);
+  }
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.35) rotate(-24deg);
+  }
+}
+
+@keyframes draw-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes lift-away {
+  to {
+    opacity: 0.35;
+    translate: 0 -56px;
   }
 }
 

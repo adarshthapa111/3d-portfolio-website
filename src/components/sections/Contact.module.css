@@ -1,6 +1,6 @@
 .contact {
   position: relative;
-  background: var(--paper);
+  /* No background of its own: the page's grained paper runs on behind the hills. */
 }
 
 .range {
@@ -108,7 +108,9 @@
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.2s, transform 0.2s var(--ease);
+  transition:
+    background-color 0.2s,
+    transform 0.2s var(--ease);
 }
 
 .mailButton:hover {
@@ -161,5 +163,38 @@
 @media (max-width: 860px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Arriving at the end of the page, the hills rise out of it: the far snow range
+   most, the near ridge not at all. Tied to scrolling, so it runs at the speed of
+   the reader's thumb, and stays still where scroll timelines are not supported. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .range {
+      view-timeline: --ridges block;
+    }
+
+    .range path {
+      animation: ridge-rise linear both;
+      animation-timeline: --ridges;
+      animation-range: cover 0% cover 55%;
+    }
+
+    .range path:nth-of-type(1) {
+      --rise: 110;
+    }
+    .range path:nth-of-type(2) {
+      --rise: 70;
+    }
+    .range path:nth-of-type(3) {
+      --rise: 34;
+    }
+  }
+}
+
+@keyframes ridge-rise {
+  from {
+    translate: 0 calc(var(--rise, 0) * 1px);
   }
 }

@@ -52,3 +52,22 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    transform-origin: left center;
+    transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 70ms);
+  }
+
+  .value {
+    transition: opacity 0.5s ease calc(var(--i) * 70ms + 0.5s);
+  }
+
+  :global(.js) .list:not([data-shown]) .bar {
+    transform: scaleX(0);
+  }
+
+  :global(.js) .list:not([data-shown]) .value {
+    opacity: 0;
+  }
+}
