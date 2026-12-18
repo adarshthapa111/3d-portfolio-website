@@ -82,12 +82,16 @@ export function Hero() {
               <Button href="#work" icon="arrowDown">
                 See my work
               </Button>
-              <Button href="#contact" variant="ghost">
-                Get in touch
+              <Button href={person.cv} variant="ghost" icon="download" download="Adarsh_Thapa_CV.pdf">
+                Download CV
               </Button>
               <a className={s.iconLink} href={person.links.github} target="_blank" rel="noopener noreferrer">
                 <Icon name="github" size={20} />
                 <span className="visually-hidden">GitHub profile</span>
+              </a>
+              <a className={s.iconLink} href={person.links.linkedin} target="_blank" rel="noopener noreferrer">
+                <Icon name="linkedin" size={19} />
+                <span className="visually-hidden">LinkedIn profile</span>
               </a>
             </div>
           </div>

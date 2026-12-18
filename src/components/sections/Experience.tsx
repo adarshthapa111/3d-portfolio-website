@@ -1,10 +1,53 @@
-import { work } from '../../data/profile'
+import { FLAG_ORDER, work, type CaseStudy as CaseStudyData } from '../../data/profile'
+import { devaIndex } from '../../lib/format'
 import { Icon } from '../ui/Icon'
 import { Khukuri } from '../ui/Khukuri'
 import { Reveal } from '../ui/Reveal'
 import { Section } from '../ui/Section'
 import { TagList } from '../ui/Tag'
 import s from './Experience.module.css'
+
+/** Pipeline step colours: the prayer-flag tones that show on a light card (white is left out). */
+const STEP_TONES = FLAG_ORDER.filter((tone) => tone !== 'white')
+
+/** A role told as a case study: how the product works, where it sends, and what I built in it. */
+function CaseStudy({ study, org }: { study: CaseStudyData; org: string }) {
+  return (
+    <div className={s.study}>
+      <h4 className={s.studyLabel}>How the product works</h4>
+      <ol className={s.flow} role="list" aria-label={`How ${org}'s product works, step by step`}>
+        {study.flow.map((step, i) => (
+          <li key={step.title} style={{ ['--tone' as string]: `var(--flag-${STEP_TONES[i % STEP_TONES.length]})` }}>
+            <span className={s.stepIndex} lang="ne" aria-hidden="true">
+              {devaIndex(i + 1)}
+            </span>
+            <strong>{step.title}</strong>
+            <span>{step.detail}</span>
+          </li>
+        ))}
+      </ol>
+
+      <p className={s.platforms}>
+        <span className={s.platformsLabel}>Sends to</span>
+        {study.platforms.map((p) => (
+          <span key={p} className={s.platform}>
+            {p}
+          </span>
+        ))}
+      </p>
+
+      <h4 className={s.studyLabel}>What I built</h4>
+      <ul className={s.built} role="list">
+        {study.built.map((b) => (
+          <li key={b.title}>
+            <strong>{b.title}</strong>
+            <span>{b.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 /**
  * The campaign route: each role is a stop on a march, marked with a
@@ -44,11 +87,15 @@ export function Experience() {
                 </p>
                 <h3 className={s.role}>{c.role}</h3>
                 <p className={s.summary}>{c.summary}</p>
-                <ul className={s.highlights}>
-                  {c.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
+                {c.caseStudy ? (
+                  <CaseStudy study={c.caseStudy} org={c.org} />
+                ) : (
+                  <ul className={s.highlights}>
+                    {c.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                )}
                 <TagList items={c.stack} label={`Tech used at ${c.org}`} />
               </article>
             </Reveal>

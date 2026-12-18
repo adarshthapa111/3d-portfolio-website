@@ -33,8 +33,11 @@ export const person = {
   avatar: '/images/adarsh-avatar.webp',
   links: {
     github: 'https://github.com/adarshthapa111',
+    linkedin: 'https://www.linkedin.com/in/adarshthapa/',
     careerkyt: 'https://careerkyt.com',
   },
+  /** Made from scripts/cv/cv.html with `npm run cv`. */
+  cv: '/Adarsh_Thapa_CV.pdf',
 }
 
 /** The first screen: who, what, and where, in one glance. */
@@ -86,6 +89,15 @@ export const about = {
   ] satisfies Stat[],
 }
 
+/** A role told as a short case study: how the product works, then what I built in it. */
+export interface CaseStudy {
+  /** The product, step by step, as a pipeline. */
+  flow: Array<{ title: string; detail: string }>
+  built: Array<{ title: string; detail: string }>
+  /** Platforms the product sends to. */
+  platforms: string[]
+}
+
 export interface Campaign {
   role: string
   org: string
@@ -93,7 +105,9 @@ export interface Campaign {
   place: string
   period: string
   summary: string
+  /** Shown as a list when there's no case study. */
   highlights: string[]
+  caseStudy?: CaseStudy
   stack: string[]
 }
 
@@ -107,7 +121,56 @@ export const work = {
       place: 'Kupondole, Lalitpur',
       period: 'Oct 2024 – Present',
       summary:
-        'A Figma plugin that turns email designs into production-ready HTML email templates, plus the integrations and AI tools around it.',
+        'Breadcrumb makes an email design product that runs inside Figma. Designers lay out an email in Figma; the plugin turns it into production-ready HTML email and sends it to the team’s email platform. I build the plugin, the integrations and the AI tools around it.',
+      caseStudy: {
+        flow: [
+          { title: 'Design in Figma', detail: 'Designers lay out the email with their own components.' },
+          { title: 'The plugin', detail: 'React, TypeScript and Redux-Saga, running inside Figma.' },
+          { title: 'MJML to HTML', detail: 'Responsive email HTML, with dark mode, minified.' },
+          { title: 'Send anywhere', detail: 'Uploaded to 8+ email platforms over OAuth or API keys.' },
+        ],
+        built: [
+          {
+            title: 'Rendering engine',
+            detail:
+              'Tables, raw HTML, dividers, navbars, custom CSS, spacing, minification, dark mode and mobile-responsive output.',
+          },
+          {
+            title: 'Platform integrations',
+            detail:
+              'OAuth flows, API-key management, and template upload and update for 8+ email and marketing platforms.',
+          },
+          {
+            title: 'AI Studio, end to end',
+            detail:
+              'Design systems, synced assets, AI-generated campaigns and an Asana integration with real-time updates over WebSockets.',
+          },
+          {
+            title: 'Component Sync',
+            detail:
+              'Links Figma components to templates with hash-based change detection, sync badges and bulk updates, on S3 and DynamoDB.',
+          },
+          {
+            title: 'AI Copilot',
+            detail:
+              'Lints and fixes MJML templates in a guided flow, with errors grouped by category and one-click fixes.',
+          },
+          {
+            title: 'Asset structure',
+            detail: 'The S3 layout behind it all: lazy-loaded JSON templates and hierarchical design-system folders.',
+          },
+        ],
+        platforms: [
+          'HubSpot',
+          'Marketo',
+          'Customer.io',
+          'Braze',
+          'Campaign Monitor',
+          'Zoho Campaigns',
+          'Blueshift',
+          'Dotdigital',
+        ],
+      },
       highlights: [
         'Build and maintain the Figma-to-MJML email design plugin (React, TypeScript, Redux-Saga, Figma Plugin API).',
         'Integrated 8+ email and marketing platforms, including HubSpot, Marketo, Customer.io, Braze, Campaign Monitor, Zoho Campaigns, Blueshift and Dotdigital, with OAuth flows, API-key management and template upload and update.',
@@ -136,8 +199,8 @@ export const work = {
       period: 'Aug 2026 – Present',
       summary: 'My own product: a free platform for work and paperwork in Nepal, built, shipped and run by me.',
       highlights: [
-        'Built a CV builder with 16 templates, 25 legal and office document generators, a daily jobs feed, Lok Sewa deadlines, a Nepali calendar and 29 calculators and tools.',
-        'Wrote daily data pipelines on GitHub Actions that read jobs from 29 employer sources, each behind a health check so a broken parser never expires a listing.',
+        'Built a CV builder with 18 designs, 37 legal and office document generators, a daily jobs feed, Lok Sewa deadlines, a Nepali calendar and 29 calculators and tools.',
+        'Wrote daily data pipelines on GitHub Actions that read jobs from 36 employers’ careers pages, each behind a health check so a broken parser never expires a listing.',
         'Every release passes 492 automated checks and 16 verification suites, most of them driving the site in headless Chrome with Puppeteer.',
       ],
       stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Supabase', 'GitHub Actions', 'Puppeteer'],
@@ -186,6 +249,8 @@ export interface Project {
   links: Link[]
   image?: string
   imageAlt?: string
+  /** First builds, listed compactly under "Early builds" instead of as cards. */
+  early?: boolean
 }
 
 export interface Metric {
@@ -396,6 +461,7 @@ export const projects = {
     },
     {
       name: 'Book My Room',
+      early: true,
       tagline: 'Hotel room rental system',
       year: '2024',
       description: 'A room booking site where guests explore rooms and book a stay, built end to end in JavaScript.',
@@ -406,6 +472,7 @@ export const projects = {
     },
     {
       name: 'Khana Aau',
+      early: true,
       tagline: 'Restaurant website',
       year: '2024',
       description:
@@ -417,6 +484,7 @@ export const projects = {
     },
     {
       name: 'Hamro Furniture',
+      early: true,
       tagline: 'Furniture shop',
       year: '2024',
       description:
@@ -430,6 +498,7 @@ export const projects = {
     },
     {
       name: 'School Website',
+      early: true,
       tagline: 'Website for a private school',
       year: '2024',
       description: 'A website for a private school, built end to end in JavaScript.',

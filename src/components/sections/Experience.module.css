@@ -162,6 +162,154 @@
   transform: rotate(45deg);
 }
 
+/* ---------- Case study ---------- */
+.study {
+  margin: 26px 0 26px;
+}
+
+.studyLabel {
+  margin-bottom: 12px;
+  color: var(--ink-3);
+  font: 600 12px/1.4 var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* The product as a pipeline: four steps joined by arrows. */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 14px 16px;
+  border-radius: 14px;
+  border-top: 3px solid var(--tone);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* The arrow to the next step, sitting in the gap. */
+.flow li + li::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--ink-3);
+  border-right: 2px solid var(--ink-3);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.stepIndex {
+  color: var(--crimson);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.flow strong {
+  font: 600 16px/1.3 var(--font-display);
+}
+
+.flow li > span:last-child {
+  color: var(--ink-3);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 30px;
+}
+
+.platformsLabel {
+  margin-right: 4px;
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+
+.platform {
+  padding: 4px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* What I built: six pieces of work, two or three to a row. */
+.built {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px 28px;
+  margin: 0;
+}
+
+.built li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 20px;
+}
+
+.built li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  background: var(--crimson);
+  transform: rotate(45deg);
+}
+
+.built strong {
+  font: 600 16px/1.35 var(--font-display);
+}
+
+.built li > span {
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+@media (max-width: 1000px) {
+  .flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* In two rows, the arrow from step 2 to step 3 would point at nothing. */
+  .flow li:nth-child(3)::before {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .flow {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stacked, the arrows point down. */
+  .flow li + li::before,
+  .flow li:nth-child(3)::before {
+    display: block;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+}
+
 @media (max-width: 860px) {
   .route {
     --rail-x: 14px;

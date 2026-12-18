@@ -7,6 +7,27 @@ import { TagList } from '../ui/Tag'
 import { CareerKytShowcase } from './CareerKyt'
 import s from './Projects.module.css'
 
+/** A live-site button when it's hosted, then source and other links. */
+function ProjectLinks({ project }: { project: Project }) {
+  return (
+    <div className={s.links}>
+      {project.live && (
+        <a className={s.live} href={project.live} target="_blank" rel="noopener noreferrer">
+          <span className={s.pulse} aria-hidden="true" />
+          Live site
+          <Icon name="arrowUpRight" size={15} />
+        </a>
+      )}
+      {project.links.map((link) => (
+        <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+          {link.label}
+          <Icon name="arrowUpRight" size={15} />
+        </a>
+      ))}
+    </div>
+  )
+}
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const tone = FLAG_ORDER[index % FLAG_ORDER.length]
   return (
@@ -37,37 +58,47 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <h3 className={s.name}>{project.name}</h3>
         <p className={s.description}>{project.description}</p>
         <TagList items={project.stack} label="Built with" />
-        <div className={s.links}>
-          {project.live && (
-            <a className={s.live} href={project.live} target="_blank" rel="noopener noreferrer">
-              <span className={s.pulse} aria-hidden="true" />
-              Live site
-              <Icon name="arrowUpRight" size={15} />
-            </a>
-          )}
-          {project.links.map((link) => (
-            <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-              {link.label}
-              <Icon name="arrowUpRight" size={15} />
-            </a>
-          ))}
-        </div>
+        <ProjectLinks project={project} />
       </div>
     </FlagCard>
   )
 }
 
 export function Projects() {
+  const main = projects.list.filter((p) => !p.early)
+  const early = projects.list.filter((p) => p.early)
   return (
     <Section stopId="projects" title={projects.title} lead={projects.lead} surface="paper-2">
-      <CareerKytShowcase />
+      <CareerKytShowcase variant="summary" />
 
       <h3 className={s.subhead}>More expeditions</h3>
       <FlagLine minWidth={310}>
-        {projects.list.map((project, i) => (
+        {main.map((project, i) => (
           <ProjectCard key={project.name} project={project} index={i} />
         ))}
       </FlagLine>
+
+      {/* First builds, kept for the record but folded away so the strongest work leads. */}
+      <details className={s.early}>
+        <summary>
+          <span className={s.earlyTitle}>Early builds</span>
+          <span className={s.earlyMeta}>{early.length} projects from 2024, built end to end in JavaScript</span>
+          <Icon name="arrowDown" size={18} className={s.earlyIcon} />
+        </summary>
+        <ul role="list">
+          {early.map((project) => (
+            <li key={project.name}>
+              <div>
+                <h4 className={s.earlyName}>
+                  {project.name} <span>{project.tagline}</span>
+                </h4>
+                <p>{project.description}</p>
+              </div>
+              <ProjectLinks project={project} />
+            </li>
+          ))}
+        </ul>
+      </details>
     </Section>
   )
 }

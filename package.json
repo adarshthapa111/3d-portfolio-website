@@ -9,12 +9,14 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cv": "node scripts/cv/print.mjs"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "puppeteer-core": "^26.3.0",
     "typescript": "~6.0.2",
     "vite": "^8.1.1"
   },

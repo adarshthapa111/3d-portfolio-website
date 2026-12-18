@@ -1,12 +1,15 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
-import App from './App'
+import { pageFor, PAGES } from './routes'
 
-/** Renders the whole page to HTML at build time (see scripts/prerender.mjs). */
-export function render(): string {
+export const paths = Object.keys(PAGES)
+
+/** Renders one page to HTML at build time (see scripts/prerender.mjs). */
+export function render(path: string): string {
+  const Page = pageFor(path)
   return renderToString(
     <StrictMode>
-      <App />
+      <Page />
     </StrictMode>,
   )
 }

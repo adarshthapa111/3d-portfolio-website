@@ -475,7 +475,7 @@
   font-weight: 600;
 }
 
-.feature h5 {
+.feature h3 {
   margin-top: 8px;
   font: 600 19px/1.2 var(--font-display);
 }
@@ -509,7 +509,7 @@
   font: 600 26px/1 var(--font-deva);
 }
 
-.build h5 {
+.build h3 {
   font: 600 20px/1.25 var(--font-display);
 }
 
@@ -607,4 +607,24 @@
   .caption {
     font-size: 13px;
   }
+}
+
+/* ---------- Home page summary: the headline numbers and the way into the case study ---------- */
+.teaser {
+  padding: clamp(28px, 4vw, 44px) clamp(28px, 5vw, 60px) clamp(28px, 5vw, 52px);
+  border-top: 1px solid var(--line);
+}
+
+.teaserActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 26px;
+}
+
+.teaserActions p {
+  max-width: 34em;
+  color: var(--ink-3);
+  font-size: 14.5px;
 }

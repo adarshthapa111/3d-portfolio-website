@@ -1,0 +1,278 @@
+<!doctype html>
+<!-- The CV behind the site's "Download CV" button. Edit this file, then run `npm run cv`
+     to print it to public/Adarsh_Thapa_CV.pdf (needs Google Chrome installed). -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Adarsh Thapa — CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      @page {
+        size: A4;
+        margin: 13mm 12mm 12mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #1f2433;
+        font: 400 9.6pt/1.42 Inter, system-ui, sans-serif;
+        -webkit-print-color-adjust: exact;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 5px;
+        border-bottom: 1.6px solid #1f2433;
+      }
+      h1 {
+        margin: 0;
+        font-size: 23pt;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .title {
+        font-size: 11.5pt;
+        color: #2b3040;
+      }
+      .contact {
+        display: flex;
+        justify-content: space-between;
+        margin: 6px 0 0;
+        color: #4a5063;
+        font-size: 8.1pt;
+        white-space: nowrap;
+      }
+      .contact span + span::before {
+        content: '|';
+        margin-right: 8px;
+        color: #b4b9c4;
+      }
+      /* A heading stays on the same page as the first entry under it. */
+      .keep {
+        break-inside: avoid;
+      }
+      h2 {
+        margin: 15px 0 6px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #d9dce3;
+        color: #2b3040;
+        font-size: 9pt;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+      p {
+        margin: 0;
+      }
+      .role {
+        margin-top: 8px;
+        break-inside: avoid;
+      }
+      .role-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .role-head strong {
+        font-weight: 700;
+        font-size: 10pt;
+      }
+      .when {
+        color: #8a90a0;
+        font-size: 8.6pt;
+        white-space: nowrap;
+      }
+      .where {
+        color: #3b4152;
+      }
+      ul {
+        margin: 3px 0 0;
+        padding-left: 15px;
+      }
+      li {
+        margin: 1.5px 0;
+      }
+      .muted {
+        color: #4a5063;
+      }
+      .skills {
+        color: #3b4152;
+      }
+      .languages div {
+        display: flex;
+        justify-content: space-between;
+      }
+      .languages span:last-child {
+        color: #8a90a0;
+        font-size: 8.6pt;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Adarsh Thapa</h1>
+      <span class="title">Full Stack Engineer · TypeScript, Node.js, React</span>
+    </header>
+    <p class="contact">
+      <span><a href="mailto:thapaadarsh880@gmail.com">thapaadarsh880@gmail.com</a></span>
+      <span>Kathmandu, Nepal</span>
+      <span><a href="https://adarshthapa.com.np">adarshthapa.com.np</a></span>
+      <span><a href="https://github.com/adarshthapa111">github.com/adarshthapa111</a></span>
+      <span><a href="https://www.linkedin.com/in/adarshthapa/">linkedin.com/in/adarshthapa</a></span>
+    </p>
+
+    <h2>Profile</h2>
+    <p>
+      Full stack engineer with two years at Breadcrumb Technologies building integrations, APIs and rendering features
+      for an email design product that runs inside Figma, and the founder and developer of careerkyt.com, a public career
+      and documents platform for Nepal. Works in TypeScript across Node.js, Express, React and Next.js, with PostgreSQL,
+      Supabase, AWS S3 and DynamoDB. Has integrated more than 20 third-party platforms over OAuth and API keys, guards
+      releases with automated tests, and traces production defects to a reviewed, verified fix.
+    </p>
+
+    <h2>Experience</h2>
+    <div class="role">
+      <div class="role-head"><strong>Full Stack Engineer</strong><span class="when">Oct 2024 – Present</span></div>
+      <p class="where">Breadcrumb Technologies · Kupondole, Lalitpur</p>
+      <ul>
+        <li>
+          Build and maintain a Figma-to-MJML email design plugin (React, TypeScript, Redux-Saga, Figma Plugin API) that
+          turns designs into production-ready HTML email templates inside Figma.
+        </li>
+        <li>
+          Integrated 8+ email and marketing platforms (HubSpot, Marketo, Customer.io, Braze, Campaign Monitor, Zoho
+          Campaigns, Blueshift, Dotdigital) with OAuth flows, API-key management, and template upload and update.
+        </li>
+        <li>
+          Delivered AI Studio end to end: design-system management, synced asset workflows, AI-generated campaigns, and an
+          Asana integration (OAuth, workspace, project and task selection, campaign briefs) with real-time updates over
+          WebSockets.
+        </li>
+        <li>
+          Engineered Component Sync, which links Figma components to plugin templates with hash-based change detection,
+          sync-status badges and bulk updates, stored on AWS S3 with metadata in DynamoDB.
+        </li>
+        <li>
+          Built an AI Copilot that lints and fixes MJML templates through a guided flow: progress tracking, errors grouped
+          by category, and one-click fixes.
+        </li>
+        <li>
+          Built core rendering features (mj-table, mj-raw, mj-divider, navbar, custom CSS, HTML minification, spacing,
+          dark mode, mobile-responsive output) and designed the S3 asset structure with lazy-loaded JSON templates and
+          hierarchical design-system folders.
+        </li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="role-head">
+        <strong>Founder and Full Stack Developer (own product)</strong><span class="when">Aug 2026 – Present</span>
+      </div>
+      <p class="where">CareerKyt · <a href="https://careerkyt.com">careerkyt.com</a> · Kathmandu</p>
+      <ul>
+        <li>
+          Built and run careerkyt.com, a free platform for work and paperwork in Nepal: a CV builder with 18 templates, 37
+          legal and office document generators, a daily jobs feed, Lok Sewa deadlines, a Nepali calendar and 29 calculators
+          and tools, across 539 statically generated pages.
+        </li>
+        <li>
+          Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS and Zustand; Supabase (PostgreSQL, Auth) for
+          sign-in and cross-device sync; deployed to Cloudflare Pages by GitHub Actions.
+        </li>
+        <li>
+          Wrote the daily data pipelines on GitHub Actions: jobs read from 36 employers’ careers pages, each behind a health
+          check so a broken parser never expires a listing, and Lok Sewa notices.
+        </li>
+        <li>
+          Integrated Nepal Rastra Bank’s exchange-rate API, the Google Analytics Data API, IndexNow and Supabase; PDF and
+          Word files are generated in the browser (react-pdf, pdf-lib, docx), so nothing a user types is uploaded.
+        </li>
+        <li>
+          Guard every release with 492 automated checks on calculators and content (income tax, SIP, dividend, dates) and
+          16 verification suites, most driving the site in headless Chrome (Puppeteer); each defect is logged with its
+          cause, fix and measured result across 778 commits.
+        </li>
+        <li>
+          Results: 9,137 Google clicks in the 28 days to 16 Dec 2026, three times the 28 days before; 10,769 visitors and
+          733,811 search impressions in the same period; Core Web Vitals all “good”; and 232 citations by Microsoft
+          Copilot in three months.
+        </li>
+      </ul>
+    </div>
+
+    <h2>Education</h2>
+    <div class="role-head"><strong>Bachelor in Information Technology (BIT)</strong></div>
+    <p class="where">Herald College Kathmandu</p>
+
+    <div class="keep">
+    <h2>Projects</h2>
+    <div class="role">
+      <div class="role-head"><strong>SendMyMail — email marketing platform for Nepali agencies (2026)</strong></div>
+      <p class="where">
+        <a href="https://github.com/adarshthapa111/SendMyMail-Backend">github.com/adarshthapa111/SendMyMail-Backend</a>
+      </p>
+      <ul>
+        <li>
+          REST API in Express 5 and TypeScript on PostgreSQL with Prisma: 24 models and 10 migrations covering agencies,
+          client workspaces, role-based access, invitations and an audit log.
+        </li>
+        <li>
+          Authentication with JWT, Argon2 password hashing, Google OAuth, email verification and password reset; Zod request
+          validation and rate limiting.
+        </li>
+        <li>
+          Integrations with 11 email platforms (SendGrid, Brevo, Mailjet, Postmark, Marketo, ActiveCampaign, MailerLite and
+          others), a webhook receiver, and a compiler from the editor’s JSON to MJML and HTML.
+        </li>
+        <li>
+          Campaign sending with merge fields, open and click tracking, unsubscribe and suppression lists, sending-domain
+          verification (SPF and DKIM), CSV contact imports and public sign-up forms.
+        </li>
+        <li>Front end in React 19, Redux Toolkit and React Router, with a drag-and-drop email builder.</li>
+      </ul>
+    </div>
+    </div>
+    <div class="role">
+      <div class="role-head"><strong>Immersive 3D portfolio (2026)</strong></div>
+      <p class="where">
+        <a href="https://github.com/adarshthapa111/3d-portfolio-website">github.com/adarshthapa111/3d-portfolio-website</a>
+      </p>
+      <p class="muted">
+        Three.js, Vite and TypeScript: one WebGL scene in which scrolling flies the camera through four sections, project
+        cards opened by raycasting, and a debug mode with live lighting controls.
+      </p>
+    </div>
+    <div class="role">
+      <div class="role-head"><strong>Earlier full-stack projects (2024)</strong></div>
+      <p class="where"><a href="https://github.com/adarshthapa111">github.com/adarshthapa111</a></p>
+      <p class="muted">
+        A hotel room rental system, a restaurant management website, a furniture shop and a website for a private school,
+        each built end to end in JavaScript.
+      </p>
+    </div>
+
+    <h2>Skills</h2>
+    <p class="skills">
+      API development (REST, WebSockets) · Integration (OAuth 2.0, webhooks) · TypeScript · JavaScript · Node.js · Express ·
+      React · Next.js · Redux, Redux-Saga · PostgreSQL · Prisma · Supabase · AWS S3, DynamoDB · Unit testing · End-to-end
+      testing (Puppeteer) · Debugging · Git, GitHub · GitHub Actions (CI/CD) · Zod validation · JWT, Argon2 auth · Technical
+      documentation
+    </p>
+
+    <h2>Languages</h2>
+    <div class="languages">
+      <div><span>Nepali</span><span>Native</span></div>
+      <div><span>English</span><span>Professional</span></div>
+    </div>
+  </body>
+</html>

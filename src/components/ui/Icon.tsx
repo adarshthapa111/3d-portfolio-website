@@ -1,6 +1,7 @@
 const PATHS = {
   arrowUpRight: 'M7 17 17 7M8 7h9v9',
   arrowDown: 'M12 5v14M6 13l6 6 6-6',
+  arrowRight: 'M5 12h14M13 6l6 6-6 6',
   arrowUp: 'M12 19V5M6 11l6-6 6 6',
   copy: 'M9 9h10v10H9zM5 15V5h10',
   check: 'm5 12.5 4.5 4.5L19 7.5',
@@ -13,6 +14,9 @@ const PATHS = {
   clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2',
   briefcase: 'M4 8h16v11H4zM9 8V5.5h6V8M4 13h16',
   spark: 'M12 3.5c.7 4.4 2.6 6.3 7 7-4.4.7-6.3 2.6-7 7-.7-4.4-2.6-6.3-7-7 4.4-.7 6.3-2.6 7-7z',
+  download: 'M12 4v11M7 10.5l5 5 5-5M5 19.5h14',
+  linkedin:
+    'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
 } as const
 
 export type IconName = keyof typeof PATHS

@@ -86,13 +86,23 @@ function ScreenTour() {
   )
 }
 
+interface ShowcaseProps {
+  /**
+   * summary: the cover and the headline numbers, with a link to the case study (home page).
+   * full: everything, on its own page at /careerkyt, where the name is the page's h1.
+   */
+  variant?: 'summary' | 'full'
+}
+
 /**
  * CareerKyt, told in full: what it is, a tour of the real screens, its live
  * traffic, what's inside and how it's built.
  */
-export function CareerKytShowcase() {
+export function CareerKytShowcase({ variant = 'full' }: ShowcaseProps) {
   const c = careerkyt
   const t = c.traffic
+  const full = variant === 'full'
+  const Name = full ? 'h1' : 'h3'
 
   return (
     <article className={s.showcase} aria-labelledby="careerkyt-title">
@@ -105,9 +115,9 @@ export function CareerKytShowcase() {
             <span className={s.dot} aria-hidden="true" />
             <span>{c.period}</span>
           </p>
-          <h3 id="careerkyt-title" className={s.name}>
+          <Name id="careerkyt-title" className={s.name}>
             CareerKyt<span aria-hidden="true">.</span>
-          </h3>
+          </Name>
           <p className={s.tagline}>{c.tagline}</p>
           <p className={s.description}>
             <DevaText text={c.description} />
@@ -144,125 +154,157 @@ export function CareerKytShowcase() {
         </Reveal>
       </div>
 
-      {/* ---------- Tour ---------- */}
-      <Reveal>
-        <ScreenTour />
-      </Reveal>
-
-      {/* ---------- Traffic ---------- */}
-      <section className={s.block} aria-labelledby="ck-traffic">
-        <div className={s.blockHead}>
-          <h4 id="ck-traffic" className={s.blockTitle}>
-            Traffic, last 28 days
-          </h4>
-          <p className={s.blockMeta}>
-            {t.period} ·{' '}
-            <a href={t.sourceUrl} target="_blank" rel="noopener noreferrer">
-              {t.source}
-              <Icon name="arrowUpRight" size={13} />
-            </a>
-          </p>
-        </div>
-
-        <Reveal as="dl" className={s.kpis}>
-          {t.headline.map((m) => (
-            <div key={m.label}>
-              <dt>{m.label}</dt>
-              <dd className={s.kpiValue}>
-                <CountUp value={m.value} />
-              </dd>
-              {m.note && <dd className={s.kpiNote}>{m.note}</dd>}
-            </div>
-          ))}
-        </Reveal>
-
-        <div className={s.trafficGrid}>
-          <Reveal className={s.chartCard}>
-            <p className={s.cardTitle}>Clicks from Google search, per day</p>
-            <p className={s.cardMeta}>21 Oct – 15 Dec 2026 · Search Console · festival weeks shaded</p>
-            <TrendChart
-              title="Clicks from Google search per day, 21 October to 15 December 2026"
-              values={t.googleDaily.values}
-              start={t.googleDaily.start}
-              unit="clicks"
-              spans={t.googleDaily.festivals}
-              splitAt={t.googleDaily.splitAt}
-            />
-          </Reveal>
-
-          <Reveal as="dl" className={s.more} delay={100}>
-            {t.more.map((m) => (
+      {!full && (
+        <section className={s.teaser} aria-labelledby="ck-teaser">
+          <div className={s.blockHead}>
+            <h4 id="ck-teaser" className={s.blockTitle}>
+              Last 28 days
+            </h4>
+            <p className={s.blockMeta}>{t.period}</p>
+          </div>
+          <dl className={s.kpis}>
+            {t.headline.map((m) => (
               <div key={m.label}>
-                <dd className={s.moreValue}>
+                <dt>{m.label}</dt>
+                <dd className={s.kpiValue}>
                   <CountUp value={m.value} />
                 </dd>
-                <dt>{m.label}</dt>
-                {m.note && <dd className={s.moreNote}>{m.note}</dd>}
+                {m.note && <dd className={s.kpiNote}>{m.note}</dd>}
               </div>
             ))}
-          </Reveal>
-        </div>
+          </dl>
+          <div className={s.teaserActions}>
+            <Button href="/careerkyt" icon="arrowRight">
+              Read the full case study
+            </Button>
+            <p>A tour of seven screens, the daily traffic chart, what’s inside and how it’s built.</p>
+          </div>
+        </section>
+      )}
 
-        <div className={s.lists}>
+      {full && (
+        <>
+          {/* ---------- Tour ---------- */}
           <Reveal>
-            <BarList title="Visitors by country" items={t.countries} unit="visitors" />
+            <ScreenTour />
           </Reveal>
-          <Reveal delay={100}>
-            <BarList title="Pages read, by section" items={t.sections} unit="pages read" />
-          </Reveal>
-        </div>
-      </section>
 
-      {/* ---------- What's inside ---------- */}
-      <section className={s.block} aria-labelledby="ck-inside">
-        <div className={s.blockHead}>
-          <h4 id="ck-inside" className={s.blockTitle}>
-            What’s inside
-          </h4>
-        </div>
-        <ul className={s.features} role="list">
-          {c.features.map((f, i) => (
-            <Reveal
-              as="li"
-              key={f.title}
-              delay={(i % 4) * 60}
-              className={s.feature}
-              style={{ ['--tone' as string]: `var(--flag-${FLAG_ORDER[i % FLAG_ORDER.length]})` }}
-            >
-              <span className={s.featureIndex} lang="ne">
-                {devaIndex(i + 1)}
-              </span>
-              <h5>{f.title}</h5>
-              <p>{f.detail}</p>
-            </Reveal>
-          ))}
-        </ul>
-      </section>
+          {/* ---------- Traffic ---------- */}
+          <section className={s.block} aria-labelledby="ck-traffic">
+            <div className={s.blockHead}>
+              <h2 id="ck-traffic" className={s.blockTitle}>
+                Traffic, last 28 days
+              </h2>
+              <p className={s.blockMeta}>
+                {t.period} ·{' '}
+                <a href={t.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {t.source}
+                  <Icon name="arrowUpRight" size={13} />
+                </a>
+              </p>
+            </div>
 
-      {/* ---------- How it's built ---------- */}
-      <section className={s.block} aria-labelledby="ck-built">
-        <div className={s.blockHead}>
-          <h4 id="ck-built" className={s.blockTitle}>
-            How it’s built
-          </h4>
-        </div>
-        <ol className={s.build} role="list">
-          {c.engineering.map((e, i) => (
-            <Reveal as="li" key={e.title} delay={(i % 2) * 80}>
-              <span className={s.buildIndex} lang="ne" aria-hidden="true">
-                {devaIndex(i + 1)}
-              </span>
-              <div>
-                <h5>{e.title}</h5>
-                <p>{e.detail}</p>
-              </div>
+            <Reveal as="dl" className={s.kpis}>
+              {t.headline.map((m) => (
+                <div key={m.label}>
+                  <dt>{m.label}</dt>
+                  <dd className={s.kpiValue}>
+                    <CountUp value={m.value} />
+                  </dd>
+                  {m.note && <dd className={s.kpiNote}>{m.note}</dd>}
+                </div>
+              ))}
             </Reveal>
-          ))}
-        </ol>
-        <div className={s.stack}>
-          <TagList items={c.stack} label="Built with" />
-        </div>
-      </section>
+
+            <div className={s.trafficGrid}>
+              <Reveal className={s.chartCard}>
+                <p className={s.cardTitle}>Clicks from Google search, per day</p>
+                <p className={s.cardMeta}>21 Oct – 15 Dec 2026 · Search Console · festival weeks shaded</p>
+                <TrendChart
+                  title="Clicks from Google search per day, 21 October to 15 December 2026"
+                  values={t.googleDaily.values}
+                  start={t.googleDaily.start}
+                  unit="clicks"
+                  spans={t.googleDaily.festivals}
+                  splitAt={t.googleDaily.splitAt}
+                />
+              </Reveal>
+
+              <Reveal as="dl" className={s.more} delay={100}>
+                {t.more.map((m) => (
+                  <div key={m.label}>
+                    <dd className={s.moreValue}>
+                      <CountUp value={m.value} />
+                    </dd>
+                    <dt>{m.label}</dt>
+                    {m.note && <dd className={s.moreNote}>{m.note}</dd>}
+                  </div>
+                ))}
+              </Reveal>
+            </div>
+
+            <div className={s.lists}>
+              <Reveal>
+                <BarList title="Visitors by country" items={t.countries} unit="visitors" />
+              </Reveal>
+              <Reveal delay={100}>
+                <BarList title="Pages read, by section" items={t.sections} unit="pages read" />
+              </Reveal>
+            </div>
+          </section>
+
+          {/* ---------- What's inside ---------- */}
+          <section className={s.block} aria-labelledby="ck-inside">
+            <div className={s.blockHead}>
+              <h2 id="ck-inside" className={s.blockTitle}>
+                What’s inside
+              </h2>
+            </div>
+            <ul className={s.features} role="list">
+              {c.features.map((f, i) => (
+                <Reveal
+                  as="li"
+                  key={f.title}
+                  delay={(i % 4) * 60}
+                  className={s.feature}
+                  style={{ ['--tone' as string]: `var(--flag-${FLAG_ORDER[i % FLAG_ORDER.length]})` }}
+                >
+                  <span className={s.featureIndex} lang="ne">
+                    {devaIndex(i + 1)}
+                  </span>
+                  <h3>{f.title}</h3>
+                  <p>{f.detail}</p>
+                </Reveal>
+              ))}
+            </ul>
+          </section>
+
+          {/* ---------- How it's built ---------- */}
+          <section className={s.block} aria-labelledby="ck-built">
+            <div className={s.blockHead}>
+              <h2 id="ck-built" className={s.blockTitle}>
+                How it’s built
+              </h2>
+            </div>
+            <ol className={s.build} role="list">
+              {c.engineering.map((e, i) => (
+                <Reveal as="li" key={e.title} delay={(i % 2) * 80}>
+                  <span className={s.buildIndex} lang="ne" aria-hidden="true">
+                    {devaIndex(i + 1)}
+                  </span>
+                  <div>
+                    <h3>{e.title}</h3>
+                    <p>{e.detail}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </ol>
+            <div className={s.stack}>
+              <TagList items={c.stack} label="Built with" />
+            </div>
+          </section>
+        </>
+      )}
     </article>
   )
 }

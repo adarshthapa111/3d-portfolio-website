@@ -10,10 +10,18 @@ import s from './Navbar.module.css'
 const LINKS = stops.filter((stop) => stop.id !== 'top' && stop.id !== 'contact')
 const IDS = stops.map((stop) => stop.id)
 
-export function Navbar() {
+interface NavbarProps {
+  /** Where the sections live: '' on the home page, '/' on other pages so links lead back home. */
+  base?: string
+  /** The section to mark as current on a page that has no sections of its own (e.g. 'projects'). */
+  current?: string
+}
+
+export function Navbar({ base = '', current }: NavbarProps) {
   const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
-  const active = useActiveSection(IDS)
+  const scrolled = useActiveSection(IDS)
+  const active = current ?? scrolled
 
   // A deeper shadow once the page has scrolled under the bar.
   useEffect(() => {
@@ -38,7 +46,7 @@ export function Navbar() {
     <header className={cx(s.nav, (solid || open) && s.solid)}>
       <div className={cx('container', s.wrap)}>
         <div className={s.bar}>
-          <a className={s.brand} href="#top" onClick={() => setOpen(false)}>
+          <a className={s.brand} href={base ? '/' : '#top'} onClick={() => setOpen(false)}>
             <Mandala variant="mark" strokeWidth={9} className={s.logo} />
             <span>{person.name}</span>
           </a>
@@ -48,7 +56,7 @@ export function Navbar() {
               {LINKS.map((link) => (
                 <li key={link.id}>
                   <a
-                    href={`#${link.id}`}
+                    href={`${base}#${link.id}`}
                     aria-current={active === link.id ? 'true' : undefined}
                     onClick={() => setOpen(false)}
                   >

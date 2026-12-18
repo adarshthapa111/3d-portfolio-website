@@ -22,6 +22,7 @@ export function Contact() {
   const stop = getStop('contact')
   const githubHandle = person.links.github.replace(/^https:\/\//, '')
   const careerkyt = person.links.careerkyt.replace(/^https:\/\//, '')
+  const linkedinHandle = person.links.linkedin.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')
 
   return (
     <section id={stop.id} className={s.contact} aria-labelledby="contact-title">
@@ -63,6 +64,18 @@ export function Contact() {
                 <Icon name="github" />
                 <a href={person.links.github} target="_blank" rel="noopener noreferrer">
                   {githubHandle}
+                </a>
+              </li>
+              <li>
+                <Icon name="linkedin" />
+                <a href={person.links.linkedin} target="_blank" rel="noopener noreferrer">
+                  {linkedinHandle}
+                </a>
+              </li>
+              <li>
+                <Icon name="download" />
+                <a href={person.cv} download="Adarsh_Thapa_CV.pdf">
+                  My CV (PDF, 2 pages)
                 </a>
               </li>
               <li>

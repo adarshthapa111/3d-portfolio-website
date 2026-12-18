@@ -21,8 +21,9 @@ No WebGL, no 3D models: all the art is SVG and CSS, generated in code.
 
 ```bash
 npm run dev       # start the dev server (http://localhost:5173)
-npm run build     # type-check + production build into dist/
+npm run build     # type-check, build, and prerender every page into dist/
 npm run preview   # preview the production build locally
+npm run cv        # print scripts/cv/cv.html to public/Adarsh_Thapa_CV.pdf (needs Google Chrome)
 ```
 
 ## Editing the content
@@ -36,6 +37,17 @@ The journey's stops (section ids, nav labels, Nepali words, places) live in
 CareerKyt's traffic figures (`careerkyt.traffic` in `profile.ts`) are a snapshot of the
 numbers CareerKyt publishes at careerkyt.com/advertise. Refresh them from that page when
 you update the site, and update `period` to match.
+
+The **CV** behind "Download CV" is `scripts/cv/cv.html`. Edit it, run `npm run cv`, and
+commit the new `public/Adarsh_Thapa_CV.pdf`. Keep its figures in step with `profile.ts`.
+
+## Pages
+
+Pages are listed in **`src/routes.ts`**: `/` (the journey) and `/careerkyt` (the full
+CareerKyt case study; the home page shows a summary that links to it). `npm run build`
+renders each one to HTML (`scripts/prerender.mjs`), which is also where a new page gets its
+own title, description, canonical URL and structured data. Add it to
+`public/sitemap.xml` too, and to the rewrites in `vercel.json`.
 
 ## How it's organised
 
@@ -60,8 +72,13 @@ src/
       BarList           ranked horizontal bars
       Tag, Button, Icon, StatGrid, Reveal, FlagMark, CopyButton, LocalTime, DevaText
     layout/             Navbar (two floating cards), JourneyRail, Footer
-    sections/           Hero, About, Education, Experience, Projects (+ CareerKyt showcase),
-                        Skills, Contact
+    sections/           Hero, About, Education, Experience (with the Breadcrumb case study),
+                        Projects (+ CareerKyt summary, early builds folded away), Skills, Contact
+  pages/CareerKytPage   /careerkyt
+  routes.ts             which component renders which path
+scripts/
+  prerender.mjs         renders every page to HTML after the build
+  cv/                   the CV, as HTML, and the script that prints it to PDF
 ```
 
 Every component reads colours from the tokens in `global.css`, so retheming happens there.
@@ -70,5 +87,5 @@ for people who ask their system for reduced motion.
 
 ## Deploy
 
-`npm run build` produces a static `dist/` folder. Vercel auto-detects Vite, so no config is
-needed.
+`npm run build` produces a static `dist/` folder. Vercel auto-detects Vite; `vercel.json`
+only makes sure `/careerkyt` serves its prerendered page.
