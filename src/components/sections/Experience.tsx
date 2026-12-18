@@ -34,6 +34,7 @@ function CaseStudy({ study, org }: { study: CaseStudyData; org: string }) {
             {p}
           </span>
         ))}
+        {study.platformsMore && <span className={s.platformsLabel}>{study.platformsMore}</span>}
       </p>
 
       <h4 className={s.studyLabel}>What I built</h4>

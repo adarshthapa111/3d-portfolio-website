@@ -83,7 +83,7 @@ export const about = {
   ],
   stats: [
     { value: '2+', label: 'years shipping production software' },
-    { value: '20+', label: 'third-party platforms integrated' },
+    { value: '30+', label: 'third-party platforms integrated' },
     { value: '10,769', label: 'CareerKyt visitors in the last 28 days' },
     { value: '492', label: 'automated checks on every release' },
   ] satisfies Stat[],
@@ -96,6 +96,8 @@ export interface CaseStudy {
   built: Array<{ title: string; detail: string }>
   /** Platforms the product sends to. */
   platforms: string[]
+  /** e.g. "and 20+ more", after the named platforms. */
+  platformsMore?: string
 }
 
 export interface Campaign {
@@ -127,7 +129,7 @@ export const work = {
           { title: 'Design in Figma', detail: 'Designers lay out the email with their own components.' },
           { title: 'The plugin', detail: 'React, TypeScript and Redux-Saga, running inside Figma.' },
           { title: 'MJML to HTML', detail: 'Responsive email HTML, with dark mode, minified.' },
-          { title: 'Send anywhere', detail: 'Uploaded to 8+ email platforms over OAuth or API keys.' },
+          { title: 'Send anywhere', detail: 'Uploaded to 30+ email platforms over OAuth or API keys.' },
         ],
         built: [
           {
@@ -138,7 +140,7 @@ export const work = {
           {
             title: 'Platform integrations',
             detail:
-              'OAuth flows, API-key management, and template upload and update for 8+ email and marketing platforms.',
+              'OAuth flows, API-key management, and template upload and update for 30+ email and marketing platforms.',
           },
           {
             title: 'AI Studio, end to end',
@@ -160,6 +162,8 @@ export const work = {
             detail: 'The S3 layout behind it all: lazy-loaded JSON templates and hierarchical design-system folders.',
           },
         ],
+        /** The best known of them; the rest are summed up after the list. */
+        platformsMore: 'and 20+ more',
         platforms: [
           'HubSpot',
           'Marketo',
@@ -173,7 +177,7 @@ export const work = {
       },
       highlights: [
         'Build and maintain the Figma-to-MJML email design plugin (React, TypeScript, Redux-Saga, Figma Plugin API).',
-        'Integrated 8+ email and marketing platforms, including HubSpot, Marketo, Customer.io, Braze, Campaign Monitor, Zoho Campaigns, Blueshift and Dotdigital, with OAuth flows, API-key management and template upload and update.',
+        'Integrated 30+ email and marketing platforms, including HubSpot, Marketo, Customer.io, Braze, Campaign Monitor, Zoho Campaigns, Blueshift and Dotdigital, with OAuth flows, API-key management and template upload and update.',
         'Delivered AI Studio end to end: design-system management, synced assets, AI-generated campaigns and an Asana integration with real-time updates over WebSockets.',
         'Engineered Component Sync, linking Figma components to plugin templates with hash-based change detection, sync-status badges and bulk updates, stored on AWS S3 with metadata in DynamoDB.',
         'Built an AI Copilot that lints and fixes MJML templates through a guided flow, with errors grouped by category and one-click fixes.',
@@ -549,7 +553,7 @@ export const skills = {
       element: 'Fire',
       elementDeva: 'अग्नि',
       title: 'Integrations',
-      items: ['OAuth 2.0', 'Webhooks', 'Figma Plugin API', 'MJML', 'HubSpot', 'Marketo', 'Braze', '20+ platforms'],
+      items: ['OAuth 2.0', 'Webhooks', 'Figma Plugin API', 'MJML', 'HubSpot', 'Marketo', 'Braze', '30+ platforms'],
     },
     {
       tone: 'green',
